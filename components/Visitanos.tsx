@@ -11,19 +11,19 @@ export function Visitanos() {
         <Reveal className="max-w-2xl">
           <Laurel className="h-4 w-20 text-gold/60" />
           <span className="eyebrow mt-5 block text-gold">Visitanos</span>
-          <h2 className="mt-4 font-display font-extrabold tracking-[-0.04em] text-[clamp(2rem,5vw,3.35rem)] leading-[1.03] text-cream text-balance">
+          <h2 className="mt-4 font-display font-extrabold tracking-[-0.04em] text-[clamp(2rem,5vw,3.35rem)] leading-[1.03] text-fg text-balance">
             Estamos en el centro de {site.address.city}
           </h2>
         </Reveal>
 
         <div className="mt-12 grid gap-6 lg:mt-14 lg:grid-cols-[1fr_1.15fr]">
           <Reveal className="flex flex-col gap-6">
-            <div className="rounded-2xl border border-white/8 bg-ink-card p-7 sm:p-8">
-              <span className="eyebrow block text-cream/45">Dirección</span>
-              <p className="mt-3 font-display text-xl leading-snug font-semibold tracking-[-0.03em] text-cream sm:text-[1.625rem]">
+            <div className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
+              <span className="eyebrow block text-fg/60">Dirección</span>
+              <p className="mt-3 font-display text-xl leading-snug font-semibold tracking-[-0.03em] text-fg sm:text-[1.625rem]">
                 {site.address.street}
               </p>
-              <p className="mt-2 text-sm text-cream/55">
+              <p className="mt-2 text-sm text-fg/55">
                 {site.address.city}, {site.address.region} — {site.address.country}
               </p>
               <a
@@ -38,25 +38,25 @@ export function Visitanos() {
               </a>
             </div>
 
-            <div className="rounded-2xl border border-white/8 bg-ink-card p-7 sm:p-8">
-              <span className="eyebrow block text-cream/45">Horario de atención</span>
+            <div className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
+              <span className="eyebrow block text-fg/60">Horario de atención</span>
               <dl className="mt-5 space-y-px">
                 {site.hours.map((h) => (
                   <div
                     key={h.days}
-                    className="flex flex-col gap-1 border-t border-white/8 py-3.5 first:border-t-0 first:pt-0
+                    className="flex flex-col gap-1 border-t border-line py-3.5 first:border-t-0 first:pt-0
                                sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                   >
-                    <dt className="text-sm text-cream/70">{h.days}</dt>
+                    <dt className="text-sm text-fg/70">{h.days}</dt>
                     <dd
                       className={`text-sm tabular-nums whitespace-nowrap sm:text-right ${
-                        h.afternoon ? "text-cream" : "text-cream/40"
+                        h.afternoon ? "text-fg" : "text-fg/60"
                       }`}
                     >
                       {h.morning}
                       {h.afternoon ? (
                         <>
-                          <span className="px-1.5 text-cream/30">/</span>
+                          <span className="px-1.5 text-fg/45">/</span>
                           {h.afternoon}
                         </>
                       ) : null}
@@ -77,9 +77,9 @@ export function Visitanos() {
                 title={`Ubicación de ${site.name} en ${site.address.city}`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full min-h-[340px] w-full [filter:grayscale(1)_invert(0.92)_hue-rotate(185deg)_contrast(0.9)_brightness(0.95)]"
+                className="map-frame h-full min-h-[340px] w-full"
               />
-              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5" />
+              <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-line" />
             </div>
           </Reveal>
         </div>

@@ -1,15 +1,80 @@
 @import "tailwindcss";
 
-@theme {
-  /* Paleta — tomada de la identidad de @soyyopy: negro cálido, dorado y crema */
-  --color-ink: #0a0907;
-  --color-ink-soft: #13110e;
-  --color-ink-card: #171410;
-  --color-gold: #c6a15b;
-  --color-gold-bright: #ebd6a8;
-  --color-gold-deep: #8c6b31;
-  --color-cream: #f3eee4;
+/* O escuro é escolha explícita de quem visita, nunca preferência do sistema.
+   Por isso `dark:` é redefinido aqui para olhar o atributo no <html>. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/*
+  CLARO É O PADRÃO.
+
+  O tema vive em `data-theme` no <html>. Sem esse atributo, ou com
+  data-theme="light", vale o bloco :root abaixo — ou seja, quem abre o site
+  pela primeira vez vê claro, independente do que o sistema operacional dele
+  prefira. O escuro só entra quando a pessoa aperta o botão.
+*/
+:root {
+  --bg: #faf7f1;
+  --bg-soft: #f1ebe0;
+  --surface: #ffffff;
+  --fg: #17130f;
+
+  --line: rgba(23, 19, 15, 0.13);
+  --line-soft: rgba(23, 19, 15, 0.07);
+  --overlay: rgba(23, 19, 15, 0.04);
+
+  /* Dourado de texto: no claro precisa escurecer, senão some no branco */
+  --gold: #806120;
+  --gold-bright: #614913;
+  --gold-line: rgba(138, 106, 34, 0.32);
+
+  /* Dourado de preenchimento: é a assinatura da marca, fica igual nos dois temas */
+  --gold-fill: #c6a15b;
+  --gold-fill-hover: #b08c3f;
+  --on-gold: #17130f;
+
+  --shadow-float: 0 18px 44px -24px rgba(23, 19, 15, 0.38);
+  --glow-warm: rgba(198, 161, 91, 0.40);
+  --glow-warm-soft: rgba(198, 161, 91, 0.13);
+  --glow-cool: rgba(140, 107, 49, 0.10);
+  --texture-line: rgba(138, 106, 34, 0.07);
+  --vignette: rgba(250, 247, 241, 0.86);
+  --tint-card: rgba(198, 161, 91, 0.16);
+  --grain-opacity: 0.035;
+  --wordmark-opacity: 0.16;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0907;
+  --bg-soft: #13110e;
+  --surface: #171410;
+  --fg: #f3eee4;
+
+  --line: rgba(255, 255, 255, 0.1);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --overlay: rgba(255, 255, 255, 0.045);
+
+  --gold: #c6a15b;
+  --gold-bright: #ebd6a8;
+  --gold-line: rgba(198, 161, 91, 0.35);
+
+  --gold-fill: #c6a15b;
+  --gold-fill-hover: #ebd6a8;
+  --on-gold: #0a0907;
+
+  --shadow-float: 0 18px 50px -26px rgba(0, 0, 0, 0.95);
+  --glow-warm: rgba(140, 107, 49, 0.34);
+  --glow-warm-soft: rgba(140, 107, 49, 0.09);
+  --glow-cool: rgba(198, 161, 91, 0.14);
+  --texture-line: rgba(198, 161, 91, 0.05);
+  --vignette: rgba(10, 9, 7, 0.82);
+  --tint-card: rgba(198, 161, 91, 0.16);
+  --grain-opacity: 0.045;
+  --wordmark-opacity: 0.22;
+  color-scheme: dark;
+}
+
+@theme {
   --font-display: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 
@@ -25,6 +90,24 @@
   }
 }
 
+/* `inline` faz as utilidades apontarem para a variável, e não copiarem o valor.
+   É o que permite o tema trocar sem recompilar nada. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-overlay: var(--overlay);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-line: var(--gold-line);
+  --color-gold-fill: var(--gold-fill);
+  --color-gold-fill-hover: var(--gold-fill-hover);
+  --color-on-gold: var(--on-gold);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -32,22 +115,21 @@
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-cream);
+    background-color: var(--bg);
+    color: var(--fg);
     font-family: var(--font-sans);
     letter-spacing: -0.005em;
-    /* Evita el scroll horizontal que puede meter el marquee en mobile */
+    /* Evita o scroll horizontal que o texto de pé na borda poderia criar */
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: var(--color-gold);
-    color: var(--color-ink);
+    background-color: var(--gold-fill);
+    color: var(--on-gold);
   }
 
-  /* Foco visible y en la marca, para teclado */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--gold);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -69,19 +151,19 @@
 @utility text-gold-grad {
   background-image: linear-gradient(
     100deg,
-    var(--color-gold-deep) 0%,
-    var(--color-gold-bright) 38%,
-    var(--color-gold) 62%,
-    var(--color-gold-bright) 100%
+    var(--gold-bright) 0%,
+    var(--gold) 38%,
+    var(--gold-bright) 62%,
+    var(--gold) 100%
   );
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 
-/* Grano fino sobre las fotos grandes: saca el look "plano" de stock.
-   Sin mix-blend-mode a propósito: la mezcla obliga al navegador a recomponer
-   la capa de abajo y se nota en las fotos grandes. */
+/* Grão fino sobre as fotos grandes: tira o look "plano" de stock.
+   Sem mix-blend-mode de propósito: a mistura obriga o navegador a recompor
+   a camada de baixo e trava em foto grande. */
 @utility grain {
   position: relative;
   &::after {
@@ -89,20 +171,14 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.045;
+    opacity: var(--grain-opacity);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
-/* Línea divisoria con degradé dorado que se apaga en los bordes */
 @utility rule-gold {
   height: 1px;
-  background-image: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in srgb, var(--color-gold) 55%, transparent),
-    transparent
-  );
+  background-image: linear-gradient(to right, transparent, var(--gold-line), transparent);
 }
 
 @utility eyebrow {
@@ -122,4 +198,13 @@
   width: 0;
   height: 0;
   display: none;
+}
+
+/* O mapa do Google vem claro. No tema escuro ele é invertido para combinar;
+   no claro fica como é. */
+.map-frame {
+  filter: none;
+}
+:root[data-theme="dark"] .map-frame {
+  filter: grayscale(1) invert(0.92) hue-rotate(185deg) contrast(0.9) brightness(0.95);
 }

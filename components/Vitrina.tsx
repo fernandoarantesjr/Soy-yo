@@ -24,10 +24,10 @@ export function Vitrina() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <Laurel className="mx-auto h-4 w-24 text-gold/60" />
           <span className="eyebrow mt-5 block text-gold">Piezas exclusivas</span>
-          <h2 className="mt-4 font-display font-extrabold tracking-[-0.04em] text-[clamp(2rem,5vw,3.35rem)] leading-[1.03] text-cream text-balance">
+          <h2 className="mt-4 font-display font-extrabold tracking-[-0.04em] text-[clamp(2rem,5vw,3.35rem)] leading-[1.03] text-fg text-balance">
             Elegí tu pieza y pedila en un toque
           </h2>
-          <p className="mx-auto mt-5 max-w-lg text-[1.0625rem] leading-relaxed font-light text-cream/65">
+          <p className="mx-auto mt-5 max-w-lg text-[1.0625rem] leading-relaxed font-light text-fg/65">
             Tocá la pieza que te gustó y se abre WhatsApp con el mensaje ya escrito.
             Sin mandar capturas, sin explicar cuál era.
           </p>
@@ -37,7 +37,7 @@ export function Vitrina() {
       {/* Lo más pedido: pasa solo, y se puede arrastrar */}
       {destacadas.length > 0 ? (
         <Reveal className="mt-12 sm:mt-14">
-          <h3 className="eyebrow mb-5 px-5 text-center text-cream/45 sm:mb-6 sm:px-8">
+          <h3 className="eyebrow mb-5 px-5 text-center text-fg/60 sm:mb-6 sm:px-8">
             Lo más pedido
           </h3>
           <Destacados pieces={destacadas} />
@@ -59,8 +59,8 @@ export function Vitrina() {
               className={`${focus} ${piece.featured ? "sm:col-span-2" : ""}`}
             >
               <article
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/8
-                           bg-ink-card transition-[transform,border-color] duration-400 ease-out
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line
+                           bg-surface transition-[transform,border-color] duration-400 ease-out
                            hover:-translate-y-1 hover:border-gold/40"
               >
                 <div
@@ -80,19 +80,18 @@ export function Vitrina() {
                     className="object-cover transition-transform duration-[900ms] ease-out
                                motion-safe:group-hover:scale-[1.06]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink-card via-ink-card/15 to-transparent" />
                   {piece.badge ? (
-                    <span className="eyebrow absolute top-4 left-4 rounded-full border border-gold/35 bg-ink/70 px-3 py-1.5 text-gold backdrop-blur-sm">
+                    <span className="eyebrow absolute top-4 left-4 rounded-full border border-gold/35 bg-bg/70 px-3 py-1.5 text-gold backdrop-blur-sm">
                       {piece.badge}
                     </span>
                   ) : null}
                 </div>
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h4 className="font-display text-lg font-bold tracking-[-0.025em] text-cream transition-colors duration-300 group-hover:text-gold-bright sm:text-xl">
+                  <h4 className="font-display text-lg font-bold tracking-[-0.025em] text-fg transition-colors duration-300 group-hover:text-gold-bright sm:text-xl">
                     {piece.name}
                   </h4>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-cream/60">
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-fg/60">
                     {piece.blurb}
                   </p>
                   <WhatsAppButton
@@ -112,15 +111,15 @@ export function Vitrina() {
           <Reveal as="li" delay={0.1} className={focus}>
             <article
               className="flex h-full flex-col justify-center rounded-2xl border border-gold/25
-                         bg-[radial-gradient(120%_100%_at_0%_0%,rgba(198,161,91,0.16),transparent_60%)]
+                         bg-[radial-gradient(120%_100%_at_0%_0%,var(--tint-card),transparent_60%)]
                          p-7 sm:p-8"
             >
               <div>
                 <Laurel className="h-4 w-20 text-gold/60" />
-                <h4 className="mt-5 font-display text-xl leading-tight font-bold tracking-[-0.025em] text-cream sm:text-2xl">
+                <h4 className="mt-5 font-display text-xl leading-tight font-bold tracking-[-0.025em] text-fg sm:text-2xl">
                   Hay mucho más en la tienda
                 </h4>
-                <p className="mt-3 text-sm leading-relaxed text-cream/65">
+                <p className="mt-3 text-sm leading-relaxed text-fg/65">
                   Lo que ves acá es una parte. Escribinos y te mostramos lo que tenemos
                   disponible, con precios y talles.
                 </p>

@@ -54,9 +54,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0907",
-  colorScheme: "dark",
+  // A cor da barra do navegador segue o tema claro, que é o padrão
+  themeColor: "#faf7f1",
 };
+
+/**
+ * Roda antes de qualquer pintura, ainda no <head>, de forma síncrona.
+ * Sem isso a página apareceria clara por um quadro e só então viraria escura
+ * para quem já escolheu o escuro — o "flash" clássico.
+ *
+ * Note que não há leitura de prefers-color-scheme: claro é o padrão para todo
+ * mundo, e o escuro só entra por escolha explícita.
+ */
+const themeScript = `
+try {
+  if (localStorage.getItem("soyyo-theme") === "dark") {
+    document.documentElement.dataset.theme = "dark";
+  }
+} catch (e) {}
+`;
 
 /** Datos estructurados: ayudan a que la tienda aparezca en la búsqueda local de Google. */
 const jsonLd = {
@@ -97,9 +113,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
+      data-theme="light"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="bg-ink text-cream min-h-full">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="bg-bg text-fg min-h-full">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

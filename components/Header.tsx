@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
+import { ThemeToggle } from "./ThemeToggle";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 const links = [
@@ -31,7 +32,7 @@ export function Header() {
         className={`mx-auto flex items-center justify-between gap-4 rounded-full backdrop-blur-xl
                     transition-[max-width,padding,background-color,border-color,box-shadow] duration-500 ease-out ${
           docked
-            ? "max-w-5xl border border-white/10 bg-ink/75 px-3 py-2 shadow-[0_18px_50px_-26px_rgba(0,0,0,0.95)] sm:px-4 sm:py-2.5"
+            ? "max-w-5xl border border-line bg-bg/75 px-3 py-2 shadow-[var(--shadow-float)] sm:px-4 sm:py-2.5"
             : "max-w-7xl border border-transparent bg-transparent px-2 py-3 shadow-none sm:px-5 sm:py-4"
         }`}
       >
@@ -46,7 +47,7 @@ export function Header() {
             }`}
           />
           <span className="flex flex-col leading-none">
-            <span className="font-display text-base font-extrabold tracking-[-0.035em] text-cream sm:text-lg">
+            <span className="font-display text-base font-extrabold tracking-[-0.035em] text-fg sm:text-lg">
               {site.name}
             </span>
             <span
@@ -64,7 +65,7 @@ export function Header() {
             <a
               key={l.href}
               href={l.href}
-              className="relative text-sm text-cream/70 transition-colors duration-300 hover:text-cream
+              className="relative text-sm text-fg/70 transition-colors duration-300 hover:text-fg
                          after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-0 after:bg-gold
                          after:transition-all after:duration-300 hover:after:w-full"
             >
@@ -73,14 +74,17 @@ export function Header() {
           ))}
         </nav>
 
-        <WhatsAppButton
-          message={generalMessage}
-          className="!px-5 !py-3 sm:!px-6 sm:!py-3.5"
-          srLabel="Abre WhatsApp en una pestaña nueva"
-        >
-          <span className="hidden sm:inline">Hacer un pedido</span>
-          <span className="sm:hidden">Pedir</span>
-        </WhatsAppButton>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <ThemeToggle />
+          <WhatsAppButton
+            message={generalMessage}
+            className="!px-5 !py-3 sm:!px-6 sm:!py-3.5"
+            srLabel="Abre WhatsApp en una pestaña nueva"
+          >
+            <span className="hidden sm:inline">Hacer un pedido</span>
+            <span className="sm:hidden">Pedir</span>
+          </WhatsAppButton>
+        </div>
       </div>
     </header>
   );

@@ -24,14 +24,14 @@ const shine =
 
 const variants = {
   solid:
-    "bg-gold text-ink px-7 py-4 shadow-[0_0_0_0_rgba(198,161,91,0.45)] " +
-    "hover:bg-gold-bright hover:shadow-[0_0_38px_-6px_rgba(198,161,91,0.65)] " +
+    "bg-gold-fill text-on-gold px-7 py-4 shadow-[0_0_0_0_rgba(198,161,91,0.45)] " +
+    "hover:bg-gold-fill-hover hover:shadow-[0_0_38px_-6px_rgba(198,161,91,0.65)] " +
     shine,
   outline:
     "border border-gold/45 text-gold px-7 py-4 " +
     "hover:border-gold hover:bg-gold/10 hover:text-gold-bright",
   quiet:
-    "w-full border border-white/12 bg-white/[0.035] text-cream px-5 py-3.5 " +
+    "w-full border border-line bg-overlay text-fg px-5 py-3.5 " +
     "hover:border-gold/55 hover:bg-gold/10 hover:text-gold-bright",
 } as const;
 

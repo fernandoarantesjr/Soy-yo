@@ -122,6 +122,53 @@ public/img/       as fotos
 - **A classe `.no-scrollbar` é CSS puro**, não um `@utility` do Tailwind. Como `@utility`
   a regra simplesmente não era gerada e a barra de rolagem aparecia embaixo do carrossel.
 
+## Tema claro e escuro
+
+**O claro é o padrão.** Quem abre o site pela primeira vez vê claro, mesmo que o
+sistema operacional dele prefira escuro — de propósito: o site não lê
+`prefers-color-scheme` em lugar nenhum. O escuro só entra quando a pessoa aperta o
+botão no cabeçalho, e aí a escolha fica guardada no navegador dela.
+
+Como funciona:
+
+- O tema vive no atributo `data-theme` do `<html>`.
+- Todas as cores são variáveis em `app/globals.css`: um bloco `:root` (claro) e um
+  `:root[data-theme="dark"]`. **Para mudar uma cor, mexa lá e em mais lugar nenhum.**
+- O `@theme inline` faz as utilidades do Tailwind apontarem para a variável em vez de
+  copiarem o valor. É o que permite trocar de tema sem recompilar.
+- `dark:` foi redefinido com `@custom-variant` para olhar o `data-theme`, e não a
+  preferência do sistema.
+- Um script síncrono no `<head>` aplica o tema guardado **antes da primeira pintura**.
+  Sem ele, quem escolheu escuro veria um quadro claro antes de virar.
+
+Os tokens são semânticos, não literais: `bg`, `bg-soft`, `surface`, `fg`, `line`,
+`overlay`, `gold`, `gold-fill`. Nada de `bg-ink` ou `text-cream` — esses nomes
+mentiam assim que o tema virava.
+
+Duas coisas de propósito **não** seguem o tema:
+
+- **O véu atrás do nome no carrossel é escuro sempre.** O texto fica em cima da foto,
+  e texto claro sobre escuro é o que se lê em cima de qualquer imagem. Seguir o tema
+  deixava uma lavagem branca na peça.
+- **O dourado de preenchimento dos botões** é o mesmo nos dois temas: é a assinatura
+  da marca. O que muda é o dourado de *texto*, que no claro precisa escurecer
+  (`#806120`) para não sumir no branco.
+
+### Contraste
+
+Conferido à mão, compondo a transparência (ferramenta automática que trata `rgba`
+como opaco dá número errado):
+
+| | claro | escuro |
+|---|---|---|
+| texto no fundo | 18:1 | 17:1 |
+| dourado de texto | 5,0:1 | 8,3:1 |
+| texto no botão dourado | 7,8:1 | 7,8:1 |
+| rótulos pequenos (60%) | 4,7:1 | 4,8:1 |
+
+Os rótulos estavam a 40% de opacidade, o que dava 2,98:1 no claro — abaixo do mínimo.
+Subiram para 60%.
+
 ## O hero: por que ele é assim
 
 Passou por três versões. A primeira tinha a foto do balcão em tela cheia (foto genérica,

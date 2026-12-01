@@ -123,8 +123,8 @@ export function Destacados({ pieces }: { pieces: Piece[] }) {
       </div>
 
       {/* As pontas se apagam, para o trilho não cortar seco */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-ink via-ink/80 to-transparent sm:w-24" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-ink via-ink/80 to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-bg via-bg/80 to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-bg via-bg/80 to-transparent sm:w-24" />
     </div>
   );
 }
@@ -137,7 +137,7 @@ function Card({ piece, decorative }: { piece: Piece; decorative: boolean }) {
       rel="noopener noreferrer"
       aria-hidden={decorative || undefined}
       tabIndex={decorative ? -1 : undefined}
-      className="group relative block w-[228px] shrink-0 overflow-hidden rounded-2xl border border-white/10
+      className="group relative block w-[228px] shrink-0 overflow-hidden rounded-2xl border border-line
                  transition-colors duration-300 ease-out select-none
                  hover:border-gold/45 sm:w-[278px]"
     >
@@ -152,12 +152,16 @@ function Card({ piece, decorative }: { piece: Piece; decorative: boolean }) {
         />
       </div>
 
-      {/* O texto senta sobre a foto, com um degradê escuro por baixo */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/85 via-35% to-transparent p-4 pt-16 sm:p-5 sm:pt-20">
-        <h4 className="font-display text-base leading-tight font-bold tracking-[-0.025em] text-cream sm:text-lg">
+      {/*
+        O nome senta sobre a foto, então o véu é escuro nos DOIS temas:
+        texto claro sobre escuro é o que se lê em cima de qualquer imagem.
+        Seguir o tema aqui deixaria o claro com uma lavagem branca na peça.
+      */}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/88 via-black/50 via-38% to-transparent p-4 pt-16 sm:p-5 sm:pt-20">
+        <h4 className="font-display text-base leading-tight font-bold tracking-[-0.025em] text-white sm:text-lg">
           {piece.name}
         </h4>
-        <span className="mt-2 flex items-center gap-2 text-[0.8125rem] leading-none font-medium text-gold transition-colors duration-300 group-hover:text-gold-bright">
+        <span className="mt-2 flex items-center gap-2 text-[0.8125rem] leading-none font-medium text-gold-fill transition-colors duration-300 group-hover:text-white">
           <WhatsAppIcon className="size-3.5" />
           Pedir por WhatsApp
           <ArrowIcon className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />

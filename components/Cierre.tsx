@@ -12,19 +12,19 @@ export function Cierre() {
     "max-w-[170vw] -translate-x-1/2 rounded-[50%]";
 
   return (
-    <section className="relative overflow-hidden border-t border-white/8 px-5 py-24 text-center sm:px-8 sm:py-32">
+    <section className="relative overflow-hidden border-t border-line px-5 py-24 text-center sm:px-8 sm:py-32">
       <div
         aria-hidden="true"
-        className={`${arc} bg-[radial-gradient(closest-side,rgba(198,161,91,0.30),rgba(198,161,91,0.14)_38%,rgba(198,161,91,0.04)_68%,transparent)]`}
+        className={`${arc} bg-[radial-gradient(closest-side,var(--glow-warm),var(--glow-warm-soft)_38%,transparent_68%)]`}
       />
       <div aria-hidden="true" className={`${arc} border-t border-gold/30`} />
 
       <Reveal className="relative mx-auto max-w-2xl">
         <Laurel className="mx-auto h-4 w-24 text-gold/60" />
-        <h2 className="mt-6 font-display font-extrabold tracking-[-0.04em] text-[clamp(2rem,5.2vw,3.6rem)] leading-[1.03] text-cream text-balance">
+        <h2 className="mt-6 font-display font-extrabold tracking-[-0.04em] text-[clamp(2rem,5.2vw,3.6rem)] leading-[1.03] text-fg text-balance">
           ¿Vamos a elegir la tuya?
         </h2>
-        <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-relaxed font-light text-cream/65">
+        <p className="mx-auto mt-5 max-w-md text-[1.0625rem] leading-relaxed font-light text-fg/65">
           Escribinos y te mostramos modelos, talles y precios al toque. Sin compromiso.
         </p>
         <WhatsAppButton message={generalMessage} className="mt-9">

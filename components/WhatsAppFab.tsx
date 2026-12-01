@@ -26,7 +26,7 @@ export function WhatsAppFab() {
       aria-hidden={!show}
       tabIndex={show ? 0 : -1}
       className={`group fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-full
-                  bg-[#25D366] py-4 pr-5 pl-4 text-ink shadow-[0_14px_38px_-10px_rgba(37,211,102,0.65)]
+                  bg-[#25D366] py-4 pr-5 pl-4 text-white shadow-[0_14px_38px_-10px_rgba(37,211,102,0.65)]
                   transition-all duration-500 ease-out hover:bg-[#1ebe5b] active:scale-95
                   sm:right-6 sm:bottom-6
                   ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`}

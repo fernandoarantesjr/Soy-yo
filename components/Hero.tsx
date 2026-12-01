@@ -31,12 +31,12 @@ export function Hero() {
     <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0">
         {/* Trama fina, como o fio de um tecido visto de perto */}
-        <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(198,161,91,0.05)_0px,rgba(198,161,91,0.05)_1px,transparent_1px,transparent_8px)]" />
+        <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,var(--texture-line)_0px,var(--texture-line)_1px,transparent_1px,transparent_8px)]" />
         {/* Uma luz só, fora do centro: o que tira a cara de holofote de template */}
-        <div className="absolute bottom-[-30%] left-[-18%] h-[780px] w-[1050px] max-w-[150vw] rounded-[50%] bg-[radial-gradient(closest-side,rgba(140,107,49,0.34),rgba(140,107,49,0.09)_52%,transparent)]" />
-        <div className="absolute top-[-24%] right-[-14%] h-[560px] w-[780px] max-w-[120vw] rounded-[50%] bg-[radial-gradient(closest-side,rgba(198,161,91,0.14),transparent_68%)]" />
+        <div className="absolute bottom-[-30%] left-[-18%] h-[780px] w-[1050px] max-w-[150vw] rounded-[50%] bg-[radial-gradient(closest-side,var(--glow-warm),var(--glow-warm-soft)_52%,transparent)]" />
+        <div className="absolute top-[-24%] right-[-14%] h-[560px] w-[780px] max-w-[120vw] rounded-[50%] bg-[radial-gradient(closest-side,var(--glow-cool),transparent_68%)]" />
         {/* Escurece as quinas e emenda com a faixa dourada de baixo */}
-        <div className="absolute inset-0 bg-[radial-gradient(140%_110%_at_25%_55%,transparent_30%,rgba(10,9,7,0.82)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(140%_110%_at_25%_55%,transparent_30%,var(--vignette)_100%)]" />
       </div>
 
       {/* Guarani de pé na borda direita: um detalhe que nenhum template tem */}
@@ -58,7 +58,7 @@ export function Hero() {
 
           <VerticalReveal
             delay={0.18}
-            className="mt-7 max-w-[15ch] font-display text-[clamp(3rem,10.5vw,8.5rem)] leading-[0.88] font-light tracking-[-0.055em] text-cream sm:mt-8"
+            className="mt-7 max-w-[15ch] font-display text-[clamp(3rem,10.5vw,8.5rem)] leading-[0.88] font-light tracking-[-0.055em] text-fg sm:mt-8"
             segments={[
               { text: "La esencia de Paraguay" },
               { text: "en cada detalle", className: "font-extrabold text-gold" },
@@ -68,7 +68,7 @@ export function Hero() {
           <div className="mt-9 flex flex-col gap-8 sm:mt-11 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <motion.p
               {...rise(0.3)}
-              className="max-w-sm text-base leading-relaxed font-light text-cream/70 sm:text-[1.0625rem]"
+              className="max-w-sm text-base leading-relaxed font-light text-fg/70 sm:text-[1.0625rem]"
             >
               Remeras, suvenires y recuerdos hechos acá. Un pedacito de nuestra tierra
               para llevar siempre con vos.
@@ -78,8 +78,8 @@ export function Hero() {
               <a
                 href="#vitrina"
                 className="group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full
-                           bg-gold px-5 py-3.5 text-sm leading-none font-medium text-ink
-                           transition-all duration-300 hover:bg-gold-bright
+                           bg-gold-fill px-5 py-3.5 text-sm leading-none font-medium text-on-gold
+                           transition-all duration-300 hover:bg-gold-fill-hover
                            hover:shadow-[0_0_38px_-6px_rgba(198,161,91,0.65)] active:scale-[0.98]
                            after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:w-1/3 after:-skew-x-12
                            after:bg-gradient-to-r after:from-transparent after:via-white/45 after:to-transparent
@@ -105,18 +105,18 @@ export function Hero() {
       </div>
 
       {/* Letreiro: colado no pé da seção, de ponta a ponta, como a placa de uma loja */}
-      <motion.div {...rise(0.55)} className="relative border-t border-white/10">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <motion.div {...rise(0.55)} className="relative border-t border-line">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <a
             href={site.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-3 px-5 py-4 transition-colors hover:bg-white/[0.04] sm:px-8 sm:py-5"
+            className="group flex items-start gap-3 px-5 py-4 transition-colors hover:bg-overlay sm:px-8 sm:py-5"
           >
             <PinIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
             <span className="min-w-0">
-              <span className="eyebrow block text-cream/40">Dónde estamos</span>
-              <span className="mt-1.5 block text-sm leading-snug text-cream group-hover:text-gold-bright">
+              <span className="eyebrow block text-fg/60">Dónde estamos</span>
+              <span className="mt-1.5 block text-sm leading-snug text-fg group-hover:text-gold-bright">
                 {site.address.street}
               </span>
             </span>
@@ -125,8 +125,8 @@ export function Hero() {
           <div className="flex items-start gap-3 px-5 py-4 sm:px-8 sm:py-5">
             <ClockIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
             <span className="min-w-0">
-              <span className="eyebrow block text-cream/40">Horario</span>
-              <span className="mt-1.5 block text-sm leading-snug text-cream">
+              <span className="eyebrow block text-fg/60">Horario</span>
+              <span className="mt-1.5 block text-sm leading-snug text-fg">
                 {site.hoursShort}
               </span>
             </span>
@@ -136,12 +136,12 @@ export function Hero() {
             href={site.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-3 px-5 py-4 transition-colors hover:bg-white/[0.04] sm:px-8 sm:py-5"
+            className="group flex items-start gap-3 px-5 py-4 transition-colors hover:bg-overlay sm:px-8 sm:py-5"
           >
             <InstagramIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
             <span className="min-w-0">
-              <span className="eyebrow block text-cream/40">Seguinos</span>
-              <span className="mt-1.5 block text-sm leading-snug text-cream group-hover:text-gold-bright">
+              <span className="eyebrow block text-fg/60">Seguinos</span>
+              <span className="mt-1.5 block text-sm leading-snug text-fg group-hover:text-gold-bright">
                 {site.instagramHandle}
               </span>
             </span>
