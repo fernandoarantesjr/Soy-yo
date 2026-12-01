@@ -1,27 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const POSTER = "/video/costanera-poster.webp";
+/** Segundos de esmaecimento em cada ponta do clipe. */
+const FADE = 1.4;
 
 /**
  * Vídeo da Costanera de Encarnación ao fundo do hero.
  *
- * Regras de carga, nessa ordem:
- *  - o cartaz (116 KB) é o fundo e aparece de imediato; o vídeo entra por cima
- *    com transição quando estiver pronto, então nunca há um buraco na tela;
- *  - quem pediu menos movimento no sistema, ou está com economia de dados ligada,
- *    fica só no cartaz e não baixa vídeo nenhum;
- *  - abaixo de 768px vai a versão de 1280 (0,8 MB) em vez da de 1920 (2 MB);
- *  - o `src` só é definido depois da montagem, para o vídeo nunca competir com
- *    o primeiro desenho da página.
+ * O clipe roda inteiro e recomeça. Para a volta não dar um salto, a opacidade
+ * do vídeo sobe nos primeiros FADE segundos e desce nos últimos, dissolvendo
+ * contra o cartaz que fica por baixo. O cartaz é o PRIMEIRO quadro do clipe:
+ * assim a entrada é imperceptível (quadro igual ao de baixo) e só a saída faz
+ * dissolução de verdade.
  *
- * A opacidade vem do tema (`--video-opacity`), porque sobre o fundo claro ele
+ * Regras de carga, nessa ordem:
+ *  - o cartaz (130 KB) é o fundo e aparece de imediato, então nunca há buraco;
+ *  - quem pediu menos movimento no sistema, ou está com economia de dados
+ *    ligada, fica só no cartaz e não baixa vídeo nenhum;
+ *  - abaixo de 768px vai a versão de 1280 (1,0 MB) em vez da de 1920 (2,6 MB);
+ *  - o `src` só é definido quando o navegador fica ocioso, para o vídeo nunca
+ *    competir com o primeiro desenho da página.
+ *
+ * A opacidade geral vem do tema (`--video-opacity`): sobre o fundo claro ele
  * precisa pesar menos do que sobre o escuro.
  */
 export function HeroVideo() {
   const [src, setSrc] = useState<string | null>(null);
-  const [pronto, setPronto] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
     const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,8 +37,6 @@ export function HeroVideo() {
     ).connection;
     if (menosMovimento || conexao?.saveData === true) return;
 
-    // Espera o navegador ficar ocioso: o vídeo não disputa banda nem linha de
-    // execução com o primeiro desenho da página.
     const agendar =
       window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 300));
     const cancelar = window.cancelIdleCallback ?? window.clearTimeout;
@@ -47,6 +52,36 @@ export function HeroVideo() {
     return () => cancelar(id as number);
   }, []);
 
+  // Acompanha o tempo do clipe e desenha o fade nas pontas.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+
+    // Fora da tela não há o que suavizar: poupa trabalho e bateria.
+    let naTela = true;
+    const io = new IntersectionObserver(([e]) => (naTela = e.isIntersecting), {
+      rootMargin: "100px",
+    });
+    io.observe(v);
+
+    let raf = 0;
+    const passo = () => {
+      const d = v.duration;
+      if (naTela && Number.isFinite(d) && d > FADE * 2) {
+        const t = v.currentTime;
+        const o = t < FADE ? t / FADE : t > d - FADE ? Math.max(0, (d - t) / FADE) : 1;
+        v.style.opacity = o.toFixed(3);
+      }
+      raf = requestAnimationFrame(passo);
+    };
+    raf = requestAnimationFrame(passo);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+    };
+  }, [src]);
+
   return (
     <div
       aria-hidden="true"
@@ -58,6 +93,7 @@ export function HeroVideo() {
       />
       {src ? (
         <video
+          ref={videoRef}
           src={src}
           poster={POSTER}
           autoPlay
@@ -65,10 +101,8 @@ export function HeroVideo() {
           muted
           playsInline
           preload="auto"
-          onCanPlay={() => setPronto(true)}
-          className={`absolute inset-0 size-full object-cover transition-opacity duration-[1200ms] ease-out ${
-            pronto ? "opacity-100" : "opacity-0"
-          }`}
+          style={{ opacity: 0 }}
+          className="absolute inset-0 size-full object-cover"
         />
       ) : null}
     </div>

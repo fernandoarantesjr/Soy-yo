@@ -175,34 +175,45 @@ Subiram para 60%.
 a mesma que os chaveiros de couro deles estampam.
 
 O original tinha **130 MB** (4K, 30s, 34 Mbps) e não podia ir para a web de jeito
-nenhum. O que está no repositório:
+nenhum. O que está no repositório é o clipe **inteiro**, recodificado:
 
 | arquivo | tamanho | quando |
 |---|---|---|
-| `costanera-1920.mp4` | 2,0 MB | telas de 768px para cima |
-| `costanera-1280.mp4` | 0,8 MB | abaixo de 768px |
-| `costanera-poster.webp` | 116 KB | fundo imediato e substituto do vídeo |
+| `costanera-1920.mp4` | 2,6 MB | telas de 768px para cima |
+| `costanera-1280.mp4` | 1,0 MB | abaixo de 768px |
+| `costanera-poster.webp` | 130 KB | fundo imediato e base da dissolução |
 
 Decisões que não são óbvias:
 
-- **O loop vai e volta.** O drone anda em linha reta, então um corte seco daria um
-  salto visível a cada volta. O trecho de 10s é concatenado com ele mesmo invertido,
-  o que dá 20s de loop sem emenda. A 24% de opacidade ninguém percebe a inversão.
-- **O cartaz é o fundo de verdade.** Ele aparece de imediato e o vídeo entra por
-  cima com transição quando estiver pronto — nunca há um buraco preto na tela.
-- **O vídeo só começa a baixar quando o navegador fica ocioso** (`requestIdleCallback`),
-  para não competir com o primeiro desenho da página.
+- **O loop é suavizado por opacidade, não por corte.** O clipe roda inteiro e
+  recomeça; a opacidade do vídeo sobe nos primeiros 1,4s e desce nos últimos 1,4s,
+  dissolvendo contra o cartaz que fica por baixo. Sem isso a volta dava um salto.
+- **O cartaz é o PRIMEIRO quadro do clipe.** É o que faz a entrada ser
+  imperceptível (o quadro de baixo é igual ao que entra) e deixa só a saída fazendo
+  dissolução de verdade, que é justamente o ponto que precisava ser suavizado.
+- **O fade é desenhado em `requestAnimationFrame`**, lendo `currentTime`, e para
+  quando o hero sai da tela. Em CSS a animação acumularia desvio em relação ao
+  vídeo ao longo das voltas.
+- **O vídeo só começa a baixar quando o navegador fica ocioso**
+  (`requestIdleCallback`), para não competir com o primeiro desenho da página.
 - **Quem pediu menos movimento no sistema, ou está com economia de dados ligada,
-  não baixa vídeo nenhum** — fica no cartaz de 116 KB.
-- **A opacidade vem do tema** (`--video-opacity`): 24% no claro, 30% no escuro.
+  não baixa vídeo nenhum** — fica no cartaz de 130 KB.
+- **A opacidade geral vem do tema** (`--video-opacity`): 24% no claro, 30% no escuro.
 - O letreiro do pé e o botão vazado ganharam fundo próprio. Sem isso o vídeo passava
   por trás do endereço e o "Escribinos" sumia.
 
-Para trocar o vídeo, o roteiro é esse (`ffmpeg`):
+Para trocar o vídeo:
 
 ```bash
-ffmpeg -ss 2 -t 10 -i original.mp4 -an -vf "scale=1920:-2,fps=24" -c:v libx264 -crf 22 -preset veryfast base.mp4
-ffmpeg -i base.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[o]" -map "[o]" -an -c:v libx264 -crf 35 -preset slow -pix_fmt yuv420p -movflags +faststart costanera-1920.mp4
+ffmpeg -i original.mp4 -an -vf "scale=1920:-2,fps=24" -c:v libx264 -crf 36 -preset slow -pix_fmt yuv420p -movflags +faststart costanera-1920.mp4
+```
+
+E o cartaz tem de ser o primeiro quadro desse arquivo, senão a entrada do loop
+deixa de ser invisível:
+
+```bash
+ffmpeg -i costanera-1920.mp4 -vframes 1 -vf "scale=1600:-2" primeiro.png
+cwebp -q 72 primeiro.png -o costanera-poster.webp
 ```
 
 ## O hero: por que ele é assim
