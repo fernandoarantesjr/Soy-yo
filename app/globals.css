@@ -1,18 +1,53 @@
 @import "tailwindcss";
 
-/* O escuro é escolha explícita de quem visita, nunca preferência do sistema.
-   Por isso `dark:` é redefinido aqui para olhar o atributo no <html>. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* O tema é escolha explícita de quem visita, nunca preferência do sistema.
+   `dark:` vale para tudo que não estiver marcado como claro — assim continua
+   funcionando mesmo que o atributo falte por algum motivo. */
+@custom-variant dark (&:where(:root:not([data-theme="light"]), :root:not([data-theme="light"]) *));
 
 /*
-  CLARO É O PADRÃO.
+  ESCURO É O PADRÃO (decisão provisória, 01/12/2026).
 
   O tema vive em `data-theme` no <html>. Sem esse atributo, ou com
-  data-theme="light", vale o bloco :root abaixo — ou seja, quem abre o site
-  pela primeira vez vê claro, independente do que o sistema operacional dele
-  prefira. O escuro só entra quando a pessoa aperta o botão.
+  data-theme="dark", vale o bloco :root abaixo — ou seja, quem abre o site pela
+  primeira vez vê escuro, independente do que o sistema operacional dele
+  prefira. O claro só entra quando a pessoa aperta o botão.
+
+  Para voltar o claro a padrão: troque os seletores dos dois blocos abaixo,
+  o `data-theme` inicial no <html> e o valor procurado no script do layout.
 */
 :root {
+  --bg: #0a0907;
+  --bg-soft: #13110e;
+  --surface: #171410;
+  --fg: #f3eee4;
+
+  --line: rgba(255, 255, 255, 0.1);
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --overlay: rgba(255, 255, 255, 0.045);
+
+  --gold: #c6a15b;
+  --gold-bright: #ebd6a8;
+  --gold-line: rgba(198, 161, 91, 0.35);
+
+  --gold-fill: #c6a15b;
+  --gold-fill-hover: #ebd6a8;
+  --on-gold: #0a0907;
+
+  --shadow-float: 0 18px 50px -26px rgba(0, 0, 0, 0.95);
+  --glow-warm: rgba(140, 107, 49, 0.34);
+  --glow-warm-soft: rgba(140, 107, 49, 0.09);
+  --glow-cool: rgba(198, 161, 91, 0.14);
+  --texture-line: rgba(198, 161, 91, 0.05);
+  --vignette: rgba(10, 9, 7, 0.82);
+  --tint-card: rgba(198, 161, 91, 0.16);
+  --grain-opacity: 0.045;
+  --wordmark-opacity: 0.22;
+  --video-opacity: 0.30;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
   --bg: #faf7f1;
   --bg-soft: #f1ebe0;
   --surface: #ffffff;
@@ -43,37 +78,6 @@
   --wordmark-opacity: 0.16;
   --video-opacity: 0.24;
   color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --bg: #0a0907;
-  --bg-soft: #13110e;
-  --surface: #171410;
-  --fg: #f3eee4;
-
-  --line: rgba(255, 255, 255, 0.1);
-  --line-soft: rgba(255, 255, 255, 0.06);
-  --overlay: rgba(255, 255, 255, 0.045);
-
-  --gold: #c6a15b;
-  --gold-bright: #ebd6a8;
-  --gold-line: rgba(198, 161, 91, 0.35);
-
-  --gold-fill: #c6a15b;
-  --gold-fill-hover: #ebd6a8;
-  --on-gold: #0a0907;
-
-  --shadow-float: 0 18px 50px -26px rgba(0, 0, 0, 0.95);
-  --glow-warm: rgba(140, 107, 49, 0.34);
-  --glow-warm-soft: rgba(140, 107, 49, 0.09);
-  --glow-cool: rgba(198, 161, 91, 0.14);
-  --texture-line: rgba(198, 161, 91, 0.05);
-  --vignette: rgba(10, 9, 7, 0.82);
-  --tint-card: rgba(198, 161, 91, 0.16);
-  --grain-opacity: 0.045;
-  --wordmark-opacity: 0.22;
-  --video-opacity: 0.30;
-  color-scheme: dark;
 }
 
 @theme {
@@ -207,6 +211,6 @@
 .map-frame {
   filter: none;
 }
-:root[data-theme="dark"] .map-frame {
+:root:not([data-theme="light"]) .map-frame {
   filter: grayscale(1) invert(0.92) hue-rotate(185deg) contrast(0.9) brightness(0.95);
 }

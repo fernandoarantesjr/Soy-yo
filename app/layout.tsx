@@ -54,22 +54,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // A cor da barra do navegador segue o tema claro, que é o padrão
-  themeColor: "#faf7f1",
+  // A cor da barra do navegador segue o tema escuro, que é o padrão
+  themeColor: "#0a0907",
 };
 
 /**
  * Roda antes de qualquer pintura, ainda no <head>, de forma síncrona.
- * Sem isso a página apareceria clara por um quadro e só então viraria escura
- * para quem já escolheu o escuro — o "flash" clássico.
+ * Sem isso a página apareceria escura por um quadro e só então viraria clara
+ * para quem já escolheu o claro — o "flash" clássico.
  *
- * Note que não há leitura de prefers-color-scheme: claro é o padrão para todo
- * mundo, e o escuro só entra por escolha explícita.
+ * Note que não há leitura de prefers-color-scheme: escuro é o padrão para todo
+ * mundo, e o claro só entra por escolha explícita.
  */
 const themeScript = `
 try {
-  if (localStorage.getItem("soyyo-theme") === "dark") {
-    document.documentElement.dataset.theme = "dark";
+  if (localStorage.getItem("soyyo-theme") === "light") {
+    document.documentElement.dataset.theme = "light";
   }
 } catch (e) {}
 `;
@@ -113,7 +113,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      data-theme="light"
+      data-theme="dark"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
       suppressHydrationWarning
     >

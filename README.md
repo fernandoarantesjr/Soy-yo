@@ -124,22 +124,31 @@ public/img/       as fotos
 
 ## Tema claro e escuro
 
-**O claro é o padrão.** Quem abre o site pela primeira vez vê claro, mesmo que o
-sistema operacional dele prefira escuro — de propósito: o site não lê
-`prefers-color-scheme` em lugar nenhum. O escuro só entra quando a pessoa aperta o
-botão no cabeçalho, e aí a escolha fica guardada no navegador dela.
+**O escuro é o padrão** (decisão provisória, de 01/12/2026). Quem abre o site pela
+primeira vez vê escuro, mesmo que o sistema operacional dele prefira claro — de
+propósito: o site não lê `prefers-color-scheme` em lugar nenhum. O claro só entra
+quando a pessoa aperta o botão no cabeçalho, e aí a escolha fica guardada no
+navegador dela.
+
+Para inverter de novo, são três lugares e mais nenhum:
+
+1. `app/globals.css` — trocar os seletores dos dois blocos de variáveis
+   (`:root` carrega o padrão, `:root[data-theme="..."]` carrega a exceção);
+2. `app/layout.tsx` — o `data-theme` inicial no `<html>` e o `themeColor`;
+3. `app/layout.tsx` — o valor que o script procura no `localStorage`.
 
 Como funciona:
 
 - O tema vive no atributo `data-theme` do `<html>`.
-- Todas as cores são variáveis em `app/globals.css`: um bloco `:root` (claro) e um
-  `:root[data-theme="dark"]`. **Para mudar uma cor, mexa lá e em mais lugar nenhum.**
+- Todas as cores são variáveis em `app/globals.css`: um bloco `:root` (escuro, o
+  padrão) e um `:root[data-theme="light"]`. **Para mudar uma cor, mexa lá e em mais
+  lugar nenhum.**
 - O `@theme inline` faz as utilidades do Tailwind apontarem para a variável em vez de
   copiarem o valor. É o que permite trocar de tema sem recompilar.
-- `dark:` foi redefinido com `@custom-variant` para olhar o `data-theme`, e não a
-  preferência do sistema.
+- `dark:` foi redefinido com `@custom-variant` para valer em tudo que **não** esteja
+  marcado como claro — assim continua certo mesmo que o atributo falte.
 - Um script síncrono no `<head>` aplica o tema guardado **antes da primeira pintura**.
-  Sem ele, quem escolheu escuro veria um quadro claro antes de virar.
+  Sem ele, quem escolheu claro veria um quadro escuro antes de virar.
 
 Os tokens são semânticos, não literais: `bg`, `bg-soft`, `surface`, `fg`, `line`,
 `overlay`, `gold`, `gold-fill`. Nada de `bg-ink` ou `text-cream` — esses nomes
