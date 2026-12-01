@@ -41,6 +41,7 @@
   --tint-card: rgba(198, 161, 91, 0.16);
   --grain-opacity: 0.035;
   --wordmark-opacity: 0.16;
+  --video-opacity: 0.24;
   color-scheme: light;
 }
 
@@ -71,6 +72,7 @@
   --tint-card: rgba(198, 161, 91, 0.16);
   --grain-opacity: 0.045;
   --wordmark-opacity: 0.22;
+  --video-opacity: 0.30;
   color-scheme: dark;
 }
 

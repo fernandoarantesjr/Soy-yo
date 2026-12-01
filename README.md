@@ -169,6 +169,42 @@ como opaco dá número errado):
 Os rótulos estavam a 40% de opacidade, o que dava 2,98:1 no claro — abaixo do mínimo.
 Subiram para 60%.
 
+## O vídeo do hero
+
+É a **Costanera de Encarnación** ao pôr do sol, vista de drone — a praia da cidade,
+a mesma que os chaveiros de couro deles estampam.
+
+O original tinha **130 MB** (4K, 30s, 34 Mbps) e não podia ir para a web de jeito
+nenhum. O que está no repositório:
+
+| arquivo | tamanho | quando |
+|---|---|---|
+| `costanera-1920.mp4` | 2,0 MB | telas de 768px para cima |
+| `costanera-1280.mp4` | 0,8 MB | abaixo de 768px |
+| `costanera-poster.webp` | 116 KB | fundo imediato e substituto do vídeo |
+
+Decisões que não são óbvias:
+
+- **O loop vai e volta.** O drone anda em linha reta, então um corte seco daria um
+  salto visível a cada volta. O trecho de 10s é concatenado com ele mesmo invertido,
+  o que dá 20s de loop sem emenda. A 24% de opacidade ninguém percebe a inversão.
+- **O cartaz é o fundo de verdade.** Ele aparece de imediato e o vídeo entra por
+  cima com transição quando estiver pronto — nunca há um buraco preto na tela.
+- **O vídeo só começa a baixar quando o navegador fica ocioso** (`requestIdleCallback`),
+  para não competir com o primeiro desenho da página.
+- **Quem pediu menos movimento no sistema, ou está com economia de dados ligada,
+  não baixa vídeo nenhum** — fica no cartaz de 116 KB.
+- **A opacidade vem do tema** (`--video-opacity`): 24% no claro, 30% no escuro.
+- O letreiro do pé e o botão vazado ganharam fundo próprio. Sem isso o vídeo passava
+  por trás do endereço e o "Escribinos" sumia.
+
+Para trocar o vídeo, o roteiro é esse (`ffmpeg`):
+
+```bash
+ffmpeg -ss 2 -t 10 -i original.mp4 -an -vf "scale=1920:-2,fps=24" -c:v libx264 -crf 22 -preset veryfast base.mp4
+ffmpeg -i base.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1[o]" -map "[o]" -an -c:v libx264 -crf 35 -preset slow -pix_fmt yuv420p -movflags +faststart costanera-1920.mp4
+```
+
 ## O hero: por que ele é assim
 
 Passou por três versões. A primeira tinha a foto do balcão em tela cheia (foto genérica,
@@ -182,8 +218,11 @@ cartaz de software.
 
 - **Nada de holofote radial no centro.** O fundo é trama fina de fios dourados a 45°,
   mais uma única luz quente fora de eixo, no canto inferior esquerdo. Textura, não brilho.
-- **Tudo alinhado à esquerda**, em escala de pôster (até 8,5rem), com entrelinha 0.88.
+- **Tudo alinhado à esquerda**, em escala de pôster, com entrelinha apertada.
   A assimetria é o que mais afasta do template.
+- **As quebras de linha são desenhadas**, não automáticas: cada segmento do título é
+  uma linha própria ("La esencia" / "de Paraguay" / "en cada detalle"). Deixar o texto
+  quebrar sozinho dava três linhas tortas com uma palavra solta no fim.
 - **Faixa de letreiro colada no pé da seção**, de ponta a ponta, dividida por fios —
   endereço, horário e Instagram. É a placa da loja, não um cartão de vidro flutuando.
 - **"Rohayhu Paraguay" de pé na borda direita.** Guarani, só no desktop. Detalhe que
@@ -191,6 +230,12 @@ cartaz de software.
 
 Se for mexer: o que segura o hero é a assimetria e a escala do tipo. Centralizar de novo
 devolve a cara de template na hora.
+
+**Cuidado com a entrelinha.** A Archivo tem caixa de 1,09em (0,88 acima da base, 0,21
+abaixo) e tinta de 0,72em acima e 0,18em abaixo. Com entrelinha de 0,88 e três linhas,
+as hastes de uma linha encostavam nos rabos da outra e o título parecia cortado. As
+máscaras da animação carregam `pt-[0.08em] pb-[0.16em]` justamente por causa dessa
+conta — não mexer sem refazê-la.
 
 ## Tipografia: duas fontes e um contraste
 

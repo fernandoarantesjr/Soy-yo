@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
+import { HeroVideo } from "./HeroVideo";
 import { VerticalReveal } from "./VerticalReveal";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { ClockIcon, InstagramIcon, PinIcon } from "./icons";
@@ -29,6 +30,9 @@ export function Hero() {
 
   return (
     <section id="top" className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      {/* A Costanera de Encarnación ao fundo, bem apagada */}
+      <HeroVideo />
+
       <div aria-hidden="true" className="absolute inset-0">
         {/* Trama fina, como o fio de um tecido visto de perto */}
         <div className="absolute inset-0 bg-[repeating-linear-gradient(45deg,var(--texture-line)_0px,var(--texture-line)_1px,transparent_1px,transparent_8px)]" />
@@ -37,6 +41,8 @@ export function Hero() {
         <div className="absolute top-[-24%] right-[-14%] h-[560px] w-[780px] max-w-[120vw] rounded-[50%] bg-[radial-gradient(closest-side,var(--glow-cool),transparent_68%)]" />
         {/* Escurece as quinas e emenda com a faixa dourada de baixo */}
         <div className="absolute inset-0 bg-[radial-gradient(140%_110%_at_25%_55%,transparent_30%,var(--vignette)_100%)]" />
+        {/* O vídeo some em direção ao pé, para o letreiro pousar em chão sólido */}
+        <div className="absolute inset-0 bg-gradient-to-b from-bg/25 via-bg/10 via-45% to-bg" />
       </div>
 
       {/* Guarani de pé na borda direita: um detalhe que nenhum template tem */}
@@ -58,9 +64,10 @@ export function Hero() {
 
           <VerticalReveal
             delay={0.18}
-            className="mt-7 max-w-[15ch] font-display text-[clamp(3rem,10.5vw,8.5rem)] leading-[0.88] font-light tracking-[-0.055em] text-fg sm:mt-8"
+            className="mt-7 font-display text-[clamp(2.35rem,8vw,6.75rem)] leading-[0.85] font-light tracking-[-0.05em] text-fg sm:mt-8"
             segments={[
-              { text: "La esencia de Paraguay" },
+              { text: "La esencia" },
+              { text: "de Paraguay" },
               { text: "en cada detalle", className: "font-extrabold text-gold" },
             ]}
           />
@@ -95,7 +102,7 @@ export function Hero() {
               <WhatsAppButton
                 message={generalMessage}
                 variant="outline"
-                className="!px-5 !py-3.5 !text-sm sm:!px-7 sm:!py-4 sm:!text-[0.9375rem]"
+                className="bg-bg/55 backdrop-blur-sm !px-5 !py-3.5 !text-sm sm:!px-7 sm:!py-4 sm:!text-[0.9375rem]"
               >
                 Escribinos
               </WhatsAppButton>
@@ -105,7 +112,10 @@ export function Hero() {
       </div>
 
       {/* Letreiro: colado no pé da seção, de ponta a ponta, como a placa de uma loja */}
-      <motion.div {...rise(0.55)} className="relative border-t border-line">
+      <motion.div
+        {...rise(0.55)}
+        className="relative border-t border-line bg-bg/80 backdrop-blur-sm"
+      >
         <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <a
             href={site.mapsUrl}
