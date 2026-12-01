@@ -1,36 +1,181 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Soy Yo — landing page
 
-## Getting Started
+Landing em espanhol para a **Soy Yo** (@soyyopy), loja de remeras personalizadas,
+suvenires e recuerdos em Encarnación, Paraguai.
 
-First, run the development server:
+A página inteira existe para uma coisa: a pessoa ver a peça, tocar no botão e cair
+no WhatsApp da loja **com a mensagem já escrita dizendo qual peça ela quer**.
+
+## Rodar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev     # http://localhost:3000
+pnpm build   # build de produção
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## O que precisa ser preenchido antes de publicar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Tudo está em [`content/site.ts`](content/site.ts), marcado com `⚠️ PENDIENTE`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| O quê | Onde | Observação |
+|---|---|---|
+| **Número do WhatsApp** | `site.whatsapp` | Formato internacional, só dígitos. `0983 123 456` → `"595983123456"`. Sem isso **nenhum botão funciona**. |
+| **Link do Google Maps** | `site.mapsUrl` / `site.mapsEmbedUrl` | Se a loja tiver ficha no Google Business, pegar o link em Compartilhar → Copiar vínculo (e "Insertar un mapa" pro embed). Com o endereço sozinho o mapa centraliza o bairro, mas não crava o pin. |
+| **Domínio** | `site.url` ou a variável `NEXT_PUBLIC_SITE_URL` | Usado no card de preview do WhatsApp e no sitemap. |
+| **Logo em alta** | `public/img/logo.jpg` | O atual veio do Instagram e só tem 150×150. Trocar por PNG/SVG com fundo transparente. |
 
-## Learn More
+## Como a vitrine está montada
 
-To learn more about Next.js, take a look at the following resources:
+São duas partes, alimentadas pela **mesma lista**:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Carrossel "Lo más pedido"** — passa sozinho e devagar, em loop infinito. Dá pra
+   arrastar com o dedo ou o mouse a qualquer momento; aí ele para e volta a andar
+   sozinho depois de 2,5 s. Mostra só as peças marcadas com `destacado: true`.
+2. **Catálogo completo** — a grade com **todas** as peças, destacadas ou não.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O ideal são 5 ou 6 destacadas. Com menos o carrossel fica vazio; com mais deixa de ser
+uma seleção. A velocidade do passeio é a constante `SPEED` em
+[`components/Destacados.tsx`](components/Destacados.tsx) (px por segundo).
 
-## Deploy on Vercel
+## Trocar as fotos e as peças da vitrine
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+As peças ficam em [`content/pieces.ts`](content/pieces.ts) — é uma lista. Pra cada peça:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Colocar a foto em `public/img/` (vertical, no mínimo 1000px de largura)
+2. Editar ou acrescentar um item na lista
+
+```ts
+{
+  id: "termos",                       // único, qualquer texto
+  name: "Termos y mates",             // aparece no card E na mensagem do WhatsApp
+  blurb: "Una línea contando la pieza.",
+  image: "/img/termos.webp",
+  alt: "Descrição da foto, pra acessibilidade e pro Google",
+  badge: "Nuevo",                     // opcional, a etiqueta dourada
+  destacado: true,                    // opcional, sobe pro carrossel de cima
+}
+```
+
+A grade se ajusta sozinha. Com 7 peças + o card de fechamento dá 8 — duas fileiras
+certinhas de 4 no desktop. Mudando a quantidade, vale conferir como fica a última fileira.
+
+`featured: true` faz a peça ocupar o dobro de largura, deitada. Só usar com foto de
+1600px ou mais, senão fica mole.
+
+### Otimizar as fotos antes de subir
+
+As fotos de celular vêm com 3–4 mil pixels e vários MB. Converter pra WebP:
+
+```bash
+cwebp -q 82 -resize 1000 0 foto-original.jpg -o public/img/nome-da-peca.webp
+```
+
+### Imagem de preview do WhatsApp
+
+É a `public/og.jpg`, **1200×630 e em JPEG** — o card de link do WhatsApp e do Facebook
+não renderiza WebP. Se trocar, manter o formato e o tamanho.
+
+## Deploy
+
+Projeto Next.js estático, sem banco e sem variável obrigatória. Sobe na Vercel
+apontando pro repositório, ou em qualquer host que rode Node.
+
+## Estrutura
+
+```
+app/              layout (SEO, fontes, dados estruturados), página, robots, sitemap
+components/       Header, Hero, Marquee, Vitrina, Visitanos, Cierre, Footer, FAB
+  Destacados      carrossel infinito das peças em destaque
+  VerticalReveal  título que sobe palavra por palavra atrás de uma máscara
+  Reveal          aparição suave ao entrar na tela
+content/site.ts   telefone, endereço, horários, links     ← o que mais muda
+content/pieces.ts as peças da vitrine                     ← o que mais muda
+lib/whatsapp.ts   monta os links wa.me com a mensagem pronta
+public/img/       as fotos
+```
+
+## Detalhes que não são óbvios
+
+- **Fotos do Instagram**: as atuais foram baixadas do @soyyopy como provisórias. Os
+  originais em resolução cheia estão fora do repositório — vale guardá-los em outro lugar.
+- **Uma foto do perfil era gerada por IA** (tinha marca d'água do KlingAI) e foi descartada
+  de propósito. Não usar.
+- **A loja não faz peças personalizadas.** A bio do Instagram diz "Remeras
+  personalizadas", mas é propaganda de catálogo, não de encomenda. Existiu uma seção
+  "Tu idea, estampada en una remera" que foi removida por isso. Não reintroduzir.
+- **Duas fotos estão no repositório sem uso:** `hero.webp` (as remeras no balcão, que
+  era o fundo do hero antes de virar degradê — segue sendo a origem do `og.jpg`) e
+  `tienda.webp` (interior da loja, com o logo queimado no meio da imagem). Ficaram
+  guardadas de propósito: os originais em resolução cheia estão fora do repositório.
+- **`cacheComponents` está ligado** no `next.config.ts`. Isso quebra qualquer `new Date()`
+  renderizado no servidor — foi por isso que o ano saiu do rodapé.
+- As animações respeitam `prefers-reduced-motion`: quem pediu menos movimento no sistema
+  vê a página parada.
+- **O efeito de foco da vitrine** (passar o mouse numa peça desfoca as outras) só liga a
+  partir de `lg`. No celular não existe hover, e o blur custaria GPU à toa.
+- **A marca grande do rodapé** é decorativa (`aria-hidden`), por isso o nome da loja
+  continua no logo e no `<title>`.
+- **O carrossel renderiza a lista três vezes** e começa no bloco do meio: é o que dá o
+  loop sem fim nos dois sentidos. Só o bloco do meio existe pro leitor de tela e pro Tab;
+  as cópias são `aria-hidden`.
+- **A classe `.no-scrollbar` é CSS puro**, não um `@utility` do Tailwind. Como `@utility`
+  a regra simplesmente não era gerada e a barra de rolagem aparecia embaixo do carrossel.
+
+## O hero: por que ele é assim
+
+Passou por três versões. A primeira tinha a foto do balcão em tela cheia (foto genérica,
+recusada). A segunda era texto centralizado sobre um halo dourado radial — e essa foi
+recusada por **parecer feita por IA**, com razão: fundo escuro + brilho radial no centro
++ título centralizado + dois botões empilhados é o template que todo gerador cospe.
+
+A versão atual inverte isso, seguindo o que fazem os heroes mais salvos do 21st.dev
+(o Product Rail Gallery tem 3,6 mil salvos): **a loja se apresenta como loja**, não como
+cartaz de software.
+
+- **Nada de holofote radial no centro.** O fundo é trama fina de fios dourados a 45°,
+  mais uma única luz quente fora de eixo, no canto inferior esquerdo. Textura, não brilho.
+- **Tudo alinhado à esquerda**, em escala de pôster (até 8,5rem), com entrelinha 0.88.
+  A assimetria é o que mais afasta do template.
+- **Faixa de letreiro colada no pé da seção**, de ponta a ponta, dividida por fios —
+  endereço, horário e Instagram. É a placa da loja, não um cartão de vidro flutuando.
+- **"Rohayhu Paraguay" de pé na borda direita.** Guarani, só no desktop. Detalhe que
+  nenhum template genérico tem, porque é dessa loja e de mais nenhuma.
+
+Se for mexer: o que segura o hero é a assimetria e a escala do tipo. Centralizar de novo
+devolve a cara de template na hora.
+
+## Tipografia: duas fontes e um contraste
+
+- **Archivo** — só os títulos, sempre em peso pesado (700–900) e com entrelinha e
+  espaçamento negativos. É o que dá o impacto.
+- **Inter** — todo o resto. Peso leve (300) só nos parágrafos grandes; nos textos
+  pequenos fica normal, porque peso fino em fundo escuro some.
+
+O desenho é o **contraste entre as duas**, não o desenho das letras. O título do hero
+mostra isso: "La esencia de Paraguay" em Archivo leve, "en cada detalle" em Archivo
+extrabold dourado.
+
+Houve uma versão com Playfair Display (serifada) que foi recusada por parecer antiquada.
+Se for trocar de novo: nada de serifada, nada de script, no máximo duas famílias.
+
+## Por que quase não há desfoque na página
+
+Houve uma versão com desfoque em camadas (`backdrop-filter`) nas pontas do carrossel, da
+faixa dourada e sobre a foto de cada card, mais `filter: blur()` no efeito de foco da
+vitrine. Ficava bonito parado e **travava ao rolar e ao passar o mouse**: eram 95 camadas
+de `backdrop-filter`, e cada uma obriga o navegador a recompor o fundo inteiro a cada
+quadro. Hoje sobraram 3 (a pílula do cabeçalho, o painel do hero e a etiqueta dourada),
+e o resto é degradê comum. Medido com `PerformanceObserver`: **zero tarefas longas**
+rolando e passando o mouse, pior quadro de 18 ms.
+
+Pelo mesmo motivo:
+
+- o efeito de foco da vitrine mexe **só na opacidade**, nunca em `filter`;
+- as transições são de propriedades nomeadas, nunca `transition-all` em elemento grande
+  (ela animava também a sombra, que obriga a redesenhar);
+- o brilho do arco na seção de fecho é degradê puro, sem `blur()`;
+- o grão das fotos saiu do `mix-blend-mode` e ficou só em opacidade;
+- o carrossel para de andar quando sai da tela.
+
+Se for mexer: medir antes e depois, não confiar no olho.
