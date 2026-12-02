@@ -58,15 +58,22 @@ Detalhes que não são óbvios:
   de um arquivo `"use client"` não pode ser chamada pelo servidor, e a grade é
   renderizada no servidor.
 
-## Preços: estão no código e NÃO aparecem
+## Preços
 
-Cada peça tem `precio` preenchido, mas a tela não mostra. O interruptor é
-`mostrarPrecios` em `content/site.ts`, hoje em `false`.
+Aparecem no card, no carrossel e no detalhe. O interruptor é `mostrarPrecios` em
+`content/site.ts`, e o preço de cada peça é o campo `precio`, em guaraníes.
 
-**Motivo:** os valores vieram dos nomes das pastas do Drive da loja e têm cara de
-preço de **custo**, não de venda — 275.600 e 112.500 não são números de etiqueta.
-Publicar custo como se fosse venda seria um estrago. Confirmar com a loja antes de
-virar o interruptor.
+Os valores vieram dos nomes das pastas do Drive da loja. Vale registrar a dúvida
+que levantei e foi respondida em 02/12/2026: `275.600` e `112.500` não parecem
+número de etiqueta, e pareciam preço de custo — o Fernando confirmou que **são de
+venda**. Se algum dia alguém estranhar de novo, está respondido.
+
+Peça sem `precio` mostra **"Consultar"** no lugar, que é melhor que um buraco no
+meio da grade. Hoje são duas: *Remeritas infantiles* e *Llaveros de cuero*, que
+não vieram na lista do Drive.
+
+O preço **não** entra na mensagem do WhatsApp de propósito: preço muda, e uma
+mensagem com valor velho vira discussão no atendimento.
 
 ## Trocar as fotos e as peças da vitrine
 

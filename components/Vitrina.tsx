@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { cantidadFotos, pieces } from "@/content/pieces";
+import { cantidadFotos, pieces, precioFormateado } from "@/content/pieces";
+import { site } from "@/content/site";
 import { generalMessage, pieceMessage } from "@/lib/whatsapp";
 import { AbrirPieza } from "./AbrirPieza";
 import { Destacados } from "./Destacados";
@@ -103,6 +104,11 @@ export function Vitrina() {
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-fg/60">
                       {piece.blurb}
                     </p>
+                    {site.mostrarPrecios ? (
+                      <span className="mt-4 block font-display text-lg font-bold tracking-[-0.02em] text-gold">
+                        {precioFormateado(piece)}
+                      </span>
+                    ) : null}
                   </div>
                 </AbrirPieza>
 

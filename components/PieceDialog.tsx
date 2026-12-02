@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { Piece } from "@/content/pieces";
-import { fotosDe } from "@/content/pieces";
+import { fotosDe, precioFormateado } from "@/content/pieces";
 import { site } from "@/content/site";
 import { pieceMessage } from "@/lib/whatsapp";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -176,9 +176,9 @@ function Contenido({ pieza, cerrar }: { pieza: Piece; cerrar: () => void }) {
           {pieza.blurb}
         </p>
 
-        {site.mostrarPrecios && pieza.precio ? (
-          <p className="mt-5 font-display text-xl font-bold text-gold">
-            Gs. {pieza.precio.toLocaleString("es-PY")}
+        {site.mostrarPrecios ? (
+          <p className="mt-5 font-display text-2xl font-bold tracking-[-0.02em] text-gold">
+            {precioFormateado(pieza)}
           </p>
         ) : null}
 

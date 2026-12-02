@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import type { Piece } from "@/content/pieces";
+import { precioFormateado } from "@/content/pieces";
+import { site } from "@/content/site";
 import { useAbrirPieza } from "./PieceDialog";
 import { ArrowIcon } from "./icons";
 
@@ -162,9 +164,16 @@ function Card({ piece, decorative }: { piece: Piece; decorative: boolean }) {
         <h4 className="font-display text-base leading-tight font-bold tracking-[-0.025em] text-white sm:text-lg">
           {piece.name}
         </h4>
-        <span className="mt-2 flex items-center gap-2 text-[0.8125rem] leading-none font-medium text-gold-fill transition-colors duration-300 group-hover:text-white">
-          Ver y pedir
-          <ArrowIcon className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+        <span className="mt-2 flex items-center justify-between gap-3">
+          <span className="flex items-center gap-2 text-[0.8125rem] leading-none font-medium text-gold-fill transition-colors duration-300 group-hover:text-white">
+            Ver y pedir
+            <ArrowIcon className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+          {site.mostrarPrecios ? (
+            <span className="text-[0.8125rem] leading-none font-semibold text-white/90 tabular-nums">
+              {precioFormateado(piece)}
+            </span>
+          ) : null}
         </span>
       </div>
     </button>

@@ -256,3 +256,13 @@ export function cantidadFotos(pieza: Piece): number {
   }
   return pieza.fotos?.length ?? 1;
 }
+
+/**
+ * Preço como a loja escreve: "Gs. 105.000".
+ * Sem preço devolve "Consultar" — é o caso das peças que ainda não vieram na
+ * lista do Drive, e é melhor que um buraco no meio da grade.
+ */
+export function precioFormateado(pieza: Piece): string {
+  if (!pieza.precio) return "Consultar";
+  return `Gs. ${pieza.precio.toLocaleString("es-PY")}`;
+}
