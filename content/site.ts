@@ -55,5 +55,18 @@ export const site = {
   ],
 
   /** Resumen corto de horario, para el header y el hero. */
+  /**
+   * ⚠️ OS PREÇOS ESTÃO NO CÓDIGO MAS NÃO APARECEM NA TELA.
+   *
+   * Os valores vieram dos nomes das pastas do Drive da loja e têm cara de
+   * preço de CUSTO, não de venda: 275.600 e 112.500 não são números de
+   * etiqueta. Publicar custo como se fosse venda seria um estrago.
+   * Confirmar com a loja e só então virar isto para `true`.
+   *
+   * O `as boolean` é de propósito: sem ele o `as const` do objeto congelaria
+   * o tipo em `false` e o TypeScript trataria o preço como código morto.
+   */
+  mostrarPrecios: false as boolean,
+
   hoursShort: "Lun a sáb · 09–13 / 15–19",
 } as const;

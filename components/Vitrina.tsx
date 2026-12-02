@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { pieces } from "@/content/pieces";
+import { cantidadFotos, pieces } from "@/content/pieces";
 import { generalMessage, pieceMessage } from "@/lib/whatsapp";
+import { AbrirPieza } from "./AbrirPieza";
 import { Destacados } from "./Destacados";
+import { PiezaDialogProvider } from "./PieceDialog";
 import { Reveal } from "./Reveal";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { Laurel } from "./icons";
@@ -19,7 +21,8 @@ export function Vitrina() {
   const destacadas = pieces.filter((p) => p.destacado);
 
   return (
-    <section id="vitrina" className="relative scroll-mt-20 py-24 sm:py-32">
+    <PiezaDialogProvider>
+      <section id="vitrina" className="relative scroll-mt-20 py-24 sm:py-32">
       <div className="px-5 sm:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <Laurel className="mx-auto h-4 w-24 text-gold/60" />
@@ -50,7 +53,7 @@ export function Vitrina() {
           <span className="rule-gold flex-1" />
         </Reveal>
 
-        <ul className="group/grid mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <ul className="group/grid mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {pieces.map((piece, i) => (
             <Reveal
               as="li"
@@ -63,41 +66,50 @@ export function Vitrina() {
                            bg-surface transition-[transform,border-color] duration-400 ease-out
                            hover:-translate-y-1 hover:border-gold/40"
               >
-                <div
-                  className={`relative overflow-hidden ${
-                    piece.featured ? "aspect-4/3 sm:aspect-16/9" : "aspect-4/5"
-                  }`}
-                >
-                  <Image
-                    src={piece.image}
-                    alt={piece.alt}
-                    fill
-                    sizes={
-                      piece.featured
-                        ? "(min-width: 1024px) 48vw, 100vw"
-                        : "(min-width: 1024px) 23vw, (min-width: 640px) 48vw, 100vw"
-                    }
-                    className="object-cover transition-transform duration-[900ms] ease-out
-                               motion-safe:group-hover:scale-[1.06]"
-                  />
-                  {piece.badge ? (
-                    <span className="eyebrow absolute top-4 left-4 rounded-full border border-gold/35 bg-bg/70 px-3 py-1.5 text-gold backdrop-blur-sm">
-                      {piece.badge}
-                    </span>
-                  ) : null}
-                </div>
+                <AbrirPieza pieza={piece} className="flex flex-1 flex-col text-left">
+                  <div
+                    className={`relative overflow-hidden ${
+                      piece.featured ? "aspect-4/3 sm:aspect-16/9" : "aspect-4/5"
+                    }`}
+                  >
+                    <Image
+                      src={piece.image}
+                      alt={piece.alt}
+                      fill
+                      sizes={
+                        piece.featured
+                          ? "(min-width: 1024px) 48vw, 100vw"
+                          : "(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                      }
+                      className="object-cover transition-transform duration-[900ms] ease-out
+                                 motion-safe:group-hover:scale-[1.06]"
+                    />
+                    {piece.badge ? (
+                      <span className="eyebrow absolute top-4 left-4 rounded-full border border-gold/35 bg-bg/70 px-3 py-1.5 text-gold backdrop-blur-sm">
+                        {piece.badge}
+                      </span>
+                    ) : null}
+                    {cantidadFotos(piece) > 1 ? (
+                      <span className="absolute right-4 bottom-4 rounded-full bg-black/55 px-2.5 py-1 text-[0.6875rem] font-medium text-white tabular-nums">
+                        {cantidadFotos(piece)} fotos
+                      </span>
+                    ) : null}
+                  </div>
 
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <h4 className="font-display text-lg font-bold tracking-[-0.025em] text-fg transition-colors duration-300 group-hover:text-gold-bright sm:text-xl">
-                    {piece.name}
-                  </h4>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-fg/60">
-                    {piece.blurb}
-                  </p>
+                  <div className="flex flex-1 flex-col px-5 pt-5 sm:px-6 sm:pt-6">
+                    <h4 className="font-display text-lg font-bold tracking-[-0.025em] text-fg transition-colors duration-300 group-hover:text-gold-bright sm:text-xl">
+                      {piece.name}
+                    </h4>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-fg/60">
+                      {piece.blurb}
+                    </p>
+                  </div>
+                </AbrirPieza>
+
+                <div className="p-5 pt-4 sm:p-6 sm:pt-4">
                   <WhatsAppButton
                     message={pieceMessage(piece.name)}
                     variant="quiet"
-                    className="mt-6"
                     srLabel={`Pedir ${piece.name} por WhatsApp — abre en una pestaña nueva`}
                   >
                     Pedir por WhatsApp
@@ -108,7 +120,7 @@ export function Vitrina() {
           ))}
 
           {/* Cierra la grilla y recoge a quien no encontró lo suyo */}
-          <Reveal as="li" delay={0.1} className={focus}>
+          <Reveal as="li" delay={0.1} className={`${focus} lg:col-span-3`}>
             <article
               className="flex h-full flex-col justify-center rounded-2xl border border-gold/25
                          bg-[radial-gradient(120%_100%_at_0%_0%,var(--tint-card),transparent_60%)]
@@ -130,7 +142,8 @@ export function Vitrina() {
             </article>
           </Reveal>
         </ul>
-      </div>
-    </section>
+        </div>
+      </section>
+    </PiezaDialogProvider>
   );
 }

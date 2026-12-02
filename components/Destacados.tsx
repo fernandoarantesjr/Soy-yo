@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
 import type { Piece } from "@/content/pieces";
-import { pieceMessage, waLink } from "@/lib/whatsapp";
-import { ArrowIcon, WhatsAppIcon } from "./icons";
+import { useAbrirPieza } from "./PieceDialog";
+import { ArrowIcon } from "./icons";
 
 /** Velocidade do passeio automático, em pixels por segundo. */
 const SPEED = 26;
@@ -130,15 +130,16 @@ export function Destacados({ pieces }: { pieces: Piece[] }) {
 }
 
 function Card({ piece, decorative }: { piece: Piece; decorative: boolean }) {
+  const abrir = useAbrirPieza();
   return (
-    <a
-      href={waLink(pieceMessage(piece.name))}
-      target="_blank"
-      rel="noopener noreferrer"
+    <button
+      type="button"
+      onClick={() => abrir(piece)}
       aria-hidden={decorative || undefined}
       tabIndex={decorative ? -1 : undefined}
+      aria-label={`Ver ${piece.name}`}
       className="group relative block w-[228px] shrink-0 overflow-hidden rounded-2xl border border-line
-                 transition-colors duration-300 ease-out select-none
+                 text-left transition-colors duration-300 ease-out select-none
                  hover:border-gold/45 sm:w-[278px]"
     >
       <div className="relative aspect-3/4">
@@ -162,11 +163,10 @@ function Card({ piece, decorative }: { piece: Piece; decorative: boolean }) {
           {piece.name}
         </h4>
         <span className="mt-2 flex items-center gap-2 text-[0.8125rem] leading-none font-medium text-gold-fill transition-colors duration-300 group-hover:text-white">
-          <WhatsAppIcon className="size-3.5" />
-          Pedir por WhatsApp
+          Ver y pedir
           <ArrowIcon className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
         </span>
       </div>
-    </a>
+    </button>
   );
 }

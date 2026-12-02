@@ -38,6 +38,36 @@ O ideal são 5 ou 6 destacadas. Com menos o carrossel fica vazio; com mais deixa
 uma seleção. A velocidade do passeio é a constante `SPEED` em
 [`components/Destacados.tsx`](components/Destacados.tsx) (px por segundo).
 
+## O detalhe da peça
+
+Clicar num card abre o detalhe: galeria de fotos, seletor de cor ou modelo, e o
+botão de WhatsApp. **A opção escolhida entra na mensagem** — quem pede um kepi
+azul manda "Kepis Paraguay (Azul)", e a loja não precisa perguntar qual era.
+
+Detalhes que não são óbvios:
+
+- É o elemento `<dialog>` do navegador, não uma div fingindo de modal. Daí vêm de
+  graça o fechar no Esc, o foco preso dentro e o fundo inerte.
+- **Um diálogo só serve a vitrine inteira.** Fosse um por card, a página carregaria
+  vinte deles no DOM para mostrar um. O estado mora no provedor e os cards só pedem
+  "abre essa peça".
+- A `key={pieza.id}` no conteúdo remonta o componente a cada peça. É o que zera a
+  variante e a foto escolhidas **sem** um efeito copiando prop para estado — que é
+  o que o lint do React reclama, com razão.
+- `cantidadFotos` mora em `content/pieces.ts`, não no componente. Função exportada
+  de um arquivo `"use client"` não pode ser chamada pelo servidor, e a grade é
+  renderizada no servidor.
+
+## Preços: estão no código e NÃO aparecem
+
+Cada peça tem `precio` preenchido, mas a tela não mostra. O interruptor é
+`mostrarPrecios` em `content/site.ts`, hoje em `false`.
+
+**Motivo:** os valores vieram dos nomes das pastas do Drive da loja e têm cara de
+preço de **custo**, não de venda — 275.600 e 112.500 não são números de etiqueta.
+Publicar custo como se fosse venda seria um estrago. Confirmar com a loja antes de
+virar o interruptor.
+
 ## Trocar as fotos e as peças da vitrine
 
 As peças ficam em [`content/pieces.ts`](content/pieces.ts) — é uma lista. Pra cada peça:
@@ -50,12 +80,27 @@ As peças ficam em [`content/pieces.ts`](content/pieces.ts) — é uma lista. Pr
   id: "termos",                       // único, qualquer texto
   name: "Termos y mates",             // aparece no card E na mensagem do WhatsApp
   blurb: "Una línea contando la pieza.",
-  image: "/img/termos.webp",
+  image: "/img/piezas/termos/azul-1.webp",  // capa do card
   alt: "Descrição da foto, pra acessibilidade e pro Google",
   badge: "Nuevo",                     // opcional, a etiqueta dourada
   destacado: true,                    // opcional, sobe pro carrossel de cima
+  precio: 120000,                     // opcional, em guaraníes (hoje não aparece)
+
+  // Opção A: a peça tem cores ou modelos
+  variantLabel: "Color",
+  variantes: [
+    { id: "azul", nombre: "Azul", swatch: "#2B3A5B",
+      fotos: ["/img/piezas/termos/azul-1.webp", "/img/piezas/termos/azul-2.webp"] },
+  ],
+
+  // Opção B: não tem variantes, só várias fotos
+  fotos: ["/img/piezas/termos/1.webp", "/img/piezas/termos/2.webp"],
 }
 ```
+
+O `swatch` é o pontinho de cor ao lado do nome, e é **opcional de propósito**:
+quando duas variantes têm a mesma cor de tecido (as ecobags verdes, por exemplo)
+dois pontinhos iguais só confundem, e aí o seletor mostra só o nome.
 
 A grade se ajusta sozinha. Com 7 peças + o card de fechamento dá 8 — duas fileiras
 certinhas de 4 no desktop. Mudando a quantidade, vale conferir como fica a última fileira.
