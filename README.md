@@ -41,12 +41,28 @@ ela mexe sozinha, quando quiser.
 
 Então:
 
-- **A portada** lista as categorias que têm foto, cada uma levando pra sua página.
+- **A portada segue a planta que ela desenhou à mão**: faixa com as duas fotos da
+  loja, menu vertical à esquerda, e no centro uma fileira de pictogramas rotulados.
 - **Cada categoria é uma rota de verdade** — `/categoria/gorras`, `/categoria/remeras` —
   gerada no build, com título e descrição próprios e entrada no sitemap.
 - **Nada tem preço nem botão de compra.** Todo caminho termina em WhatsApp,
   Instagram ou Facebook, e o bloco `CanalesCatalogo` repete isso no fim de cada
   categoria.
+- **Cada categoria tem um "Consultar"** que abre o WhatsApp já dizendo qual é.
+
+A referência é dela: **riocopamoda.com.br**, loja de souvenirs em Copacabana —
+mesmo negócio, mesmo modelo. Categorias com nome, uma linha de descrição e botão
+CONSULTAR, nenhum preço, um bloco longo de texto com as palavras de busca e as
+avaliações do Google em destaque. O que ainda falta copiar de lá são as
+avaliações, que dependem da ficha no Google que ela não criou.
+
+### Ícone em vez de foto na portada
+
+A fileira do meio é de pictogramas, não de fotos, e isso não é só estética: com
+ícone, **categoria sem foto deixa de ser categoria vazia**. Todas pesam igual na
+portada, a foto tem seu momento dentro da categoria, e dá pra publicar as 8 que
+ela listou em vez de só as 4 que têm foto. São 8 endereços que o Google acha em
+vez de 4 — e achar no Google é o objetivo dela.
 
 ### Por que rota e não modal
 
@@ -74,19 +90,25 @@ Tudo está em [`content/categorias.ts`](content/categorias.ts). Cada categoria:
 ```ts
 {
   slug: "ceramica",          // vira a URL /categoria/ceramica — não mudar depois de publicado
-  nombre: "Cerámica",        // o do menu e o do card
+  nombre: "Cerámica",        // o do menu e o do ícone
   titulo: "Cerámica y guampas paraguayas",  // o <title>, o que o Google lê
   descripcion: "Uma frase. Vira a meta description e o texto da página.",
   blurb: "Uma linha curta pro card.",
-  fotos: ["/img/recorte/ceramica/1.webp"],  // a primeira é a capa
+  icono: "ceramica",         // qual pictograma, de components/iconsCategorias.tsx
+  fotos: ["/img/recorte/ceramica/1.webp"],  // a primeira é a capa; pode ser []
   activa: true,
 }
 ```
 
-**Categoria sem foto fica com `activa: false`.** Ela não gera rota, não entra no
-menu nem no sitemap — some inteira, em vez de virar página vazia. Quatro estão
-assim hoje, com o texto já escrito: `banderas`, `ceramica`, `regalos` e
-`aromaterapia`. Quando as fotos chegarem, basta preencher `fotos` e virar `true`.
+**A ordem da lista é a do desenho dela**, não é alfabética: Remeras, Llaveros,
+Gorras, Banderas, Cerámica, Artesanía, Regalos, Aromaterapia. É a ordem em que
+aparecem o menu lateral e os ícones.
+
+**`fotos: []` é legítimo.** A categoria tem página do mesmo jeito, com o
+pictograma grande, a descrição e o botão de consultar. Quatro estão assim hoje:
+`banderas`, `ceramica`, `regalos` e `aromaterapia` — quando as fotos chegarem é
+só preencher `fotos`. Quem some de verdade é `activa: false`: aí não gera rota,
+não entra no menu nem no sitemap.
 
 Ainda sem lugar definido: materas (6 fotos), ecobags (7) e porta-llaves de parede
 (6). Estão recortadas e prontas em `public/img/recorte/`, mas nenhuma das três
@@ -138,9 +160,14 @@ components/
   Header                navbar-ilha + menu de categorias no mobile
   Hero                  as duas fotos da loja, o título e a faixa de letreiro
   FotosTienda           fachada e interior, com marcador no que faltar
-  CategoriaGrid         as categorias da portada
+  Categorias            o bloco do desenho: menu lateral + fileira de ícones
+  MenuCategorias        a lista vertical (só lg pra cima)
+  IconosCategorias      os 8 pictogramas rotulados, com "Consultar"
+  iconsCategorias       os desenhos dos pictogramas
   Galeria               as fotos de uma categoria (setas, teclado, miniaturas)
+  NuestraTienda         o texto corrido com as palavras de busca
   CanalesCatalogo       "o catálogo do dia está nas redes" — WhatsApp/IG/FB
+  Contacto              os três canais em ícones redondos
   Visitanos, Cierre, Footer, WhatsAppFab
   VerticalReveal        título que sobe palavra por palavra atrás de uma máscara
   Reveal                aparição suave ao entrar na tela
