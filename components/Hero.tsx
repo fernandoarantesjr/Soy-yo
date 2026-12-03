@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
 import { FotosTienda } from "./FotosTienda";
-import { VerticalReveal } from "./VerticalReveal";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { ClockIcon, InstagramIcon, PinIcon } from "./icons";
 
@@ -44,31 +43,37 @@ export function Hero() {
           <FotosTienda />
         </motion.div>
 
-        <motion.div {...rise(0.18)} className="mt-10 flex items-center gap-4 sm:mt-12">
-          <span className="h-px w-10 bg-gold/50 sm:w-16" />
-          <span className="eyebrow text-gold">
-            Tienda de souvenirs · {site.address.city}
-          </span>
+        {/*
+          El nombre y las tres frases, en el mismo orden del boceto. Antes acá
+          había un título de cartel de tres líneas que subían detrás de una
+          máscara: salió porque la tienda pidió simple, y porque lo que ella
+          escribió en el papel es esto — el nombre, qué es el local, y las tres
+          frases una debajo de la otra.
+        */}
+        <motion.div {...rise(0.18)} className="mt-10 sm:mt-12">
+          <h1>
+            <span className="block font-display text-[clamp(2.1rem,5.5vw,3.5rem)] leading-[0.95] font-extrabold tracking-[-0.045em] text-fg">
+              {site.name}
+            </span>
+            <span className="mt-2.5 block font-display text-[clamp(1.05rem,2.6vw,1.6rem)] leading-tight font-light tracking-[-0.02em] text-gold">
+              Tienda de souvenirs en {site.address.city}
+            </span>
+          </h1>
         </motion.div>
 
-        <VerticalReveal
-          delay={0.26}
-          className="mt-6 font-display text-[clamp(2.1rem,7vw,5.5rem)] leading-[0.88] font-light tracking-[-0.05em] text-fg sm:mt-7"
-          segments={[
-            { text: "Recuerdos" },
-            { text: "que nos" },
-            { text: "representan", className: "font-extrabold text-gold" },
-          ]}
-        />
+        <motion.div
+          {...rise(0.3)}
+          className="mt-7 flex max-w-xl flex-col gap-1.5 text-base leading-relaxed font-light text-fg/75 sm:text-[1.0625rem]"
+        >
+          <p>Recuerdos que nos representan.</p>
+          <p>Llevá contigo lo mejor de nuestro país.</p>
+          <p>
+            Productos hechos en Paraguay, inspirados en la fauna, la flora y el
+            paisaje.
+          </p>
+        </motion.div>
 
-        <div className="mt-8 flex flex-col gap-7 sm:mt-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-          <motion.p
-            {...rise(0.36)}
-            className="max-w-md text-base leading-relaxed font-light text-fg/70 sm:text-[1.0625rem]"
-          >
-            Llevá contigo lo mejor de nuestro país. Productos hechos en Paraguay,
-            inspirados en la fauna, la flora y el paisaje.
-          </motion.p>
+        <div className="mt-9">
 
           <motion.div {...rise(0.44)} className="flex flex-wrap items-center gap-3">
             <a

@@ -208,7 +208,6 @@ components/
   CanalesCatalogo       "o catálogo do dia está nas redes" — WhatsApp/IG/FB
   Contacto              os três canais em ícones redondos
   Visitanos, Cierre, Footer, WhatsAppFab
-  VerticalReveal        título que sobe palavra por palavra atrás de uma máscara
   Reveal                aparição suave ao entrar na tela
 content/site.ts         telefone, endereço, horários, links   ← o que mais muda
 content/categorias.ts   as categorias e suas fotos            ← o que mais muda
@@ -347,37 +346,23 @@ ffmpeg -i costanera-1920.mp4 -vframes 1 -vf "scale=1600:-2" primeiro.png
 cwebp -q 72 primeiro.png -o costanera-poster.webp
 ```
 
-## O hero: por que ele é assim
+## O hero
 
-Passou por três versões. A primeira tinha a foto do balcão em tela cheia (foto genérica,
-recusada). A segunda era texto centralizado sobre um halo dourado radial — e essa foi
-recusada por **parecer feita por IA**, com razão: fundo escuro + brilho radial no centro
-+ título centralizado + dois botões empilhados é o template que todo gerador cospe.
+É o que a loja desenhou, nessa ordem: as duas fotos do local, o nome, o que o
+local é, e as três frases dela, uma embaixo da outra.
 
-A versão atual inverte isso, seguindo o que fazem os heroes mais salvos do 21st.dev
-(o Product Rail Gallery tem 3,6 mil salvos): **a loja se apresenta como loja**, não como
-cartaz de software.
-
-- **Nada de holofote radial no centro.** O fundo é trama fina de fios dourados a 45°,
-  mais uma única luz quente fora de eixo, no canto inferior esquerdo. Textura, não brilho.
-- **Tudo alinhado à esquerda**, em escala de pôster, com entrelinha apertada.
-  A assimetria é o que mais afasta do template.
-- **As quebras de linha são desenhadas**, não automáticas: cada segmento do título é
-  uma linha própria ("La esencia" / "de Paraguay" / "en cada detalle"). Deixar o texto
-  quebrar sozinho dava três linhas tortas com uma palavra solta no fim.
-- **Faixa de letreiro colada no pé da seção**, de ponta a ponta, dividida por fios —
-  endereço, horário e Instagram. É a placa da loja, não um cartão de vidro flutuando.
-- **"Rohayhu Paraguay" de pé na borda direita.** Guarani, só no desktop. Detalhe que
-  nenhum template genérico tem, porque é dessa loja e de mais nenhuma.
-
-Se for mexer: o que segura o hero é a assimetria e a escala do tipo. Centralizar de novo
-devolve a cara de template na hora.
-
-**Cuidado com a entrelinha.** A Archivo tem caixa de 1,09em (0,88 acima da base, 0,21
-abaixo) e tinta de 0,72em acima e 0,18em abaixo. Com entrelinha de 0,88 e três linhas,
-as hastes de uma linha encostavam nos rabos da outra e o título parecia cortado. As
-máscaras da animação carregam `pt-[0.08em] pb-[0.16em]` justamente por causa dessa
-conta — não mexer sem refazê-la.
+- **As duas fotos abrem a página.** Fachada à esquerda, vídeo do interior à
+  direita. Quadros quadrados porque a foto da fachada é quadrada — em 4:3 o
+  `object-cover` comia a borda do letreiro, que é o que menos pode sumir.
+- **O título é modesto de propósito.** Houve aqui um título de cartaz em três
+  linhas que subiam atrás de uma máscara, com a escala calculada nas métricas da
+  Archivo. Saiu: a loja pediu "simples e estático", e o papel dela tem um nome e
+  três frases, não um pôster. Está no histórico do git se um dia voltar.
+- **O fundo é textura e uma luz só, fora de eixo.** Nada que se mexa. Antes rodava
+  um vídeo da Costanera aqui atrás; saiu quando chegou o vídeo do interior, que
+  conta algo da loja em vez da cidade.
+- **Faixa de letreiro colada no pé da seção**, de ponta a ponta, dividida por fios
+  — endereço, horário e Instagram. É a placa da loja, não um cartão flutuando.
 
 ## Tipografia: duas fontes e um contraste
 
@@ -386,9 +371,9 @@ conta — não mexer sem refazê-la.
 - **Inter** — todo o resto. Peso leve (300) só nos parágrafos grandes; nos textos
   pequenos fica normal, porque peso fino em fundo escuro some.
 
-O desenho é o **contraste entre as duas**, não o desenho das letras. O título do hero
-mostra isso: "La esencia de Paraguay" em Archivo leve, "en cada detalle" em Archivo
-extrabold dourado.
+O desenho é o **contraste entre as duas**, não o desenho das letras: "Soy Yo" em
+Archivo extrabold e "Tienda de souvenirs en Encarnación" em Archivo leve dourado,
+logo abaixo.
 
 Houve uma versão com Playfair Display (serifada) que foi recusada por parecer antiquada.
 Se for trocar de novo: nada de serifada, nada de script, no máximo duas famílias.
