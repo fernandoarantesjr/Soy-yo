@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Inter } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Sidebar } from "@/components/Sidebar";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -126,7 +128,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        {/*
+          El menú al costado vive acá y no adentro de cada página: es una
+          columna que acompaña todo el sitio, como en el boceto de la tienda.
+          El `pl` del contenido es el ancho de esa columna.
+        */}
+        <Sidebar />
+        <div className="lg:pl-56">
+          {children}
+          <Footer />
+        </div>
       </body>
     </html>
   );

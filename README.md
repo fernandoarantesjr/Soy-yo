@@ -79,6 +79,18 @@ seu momento dentro da categoria, e dá pra publicar as 8 em vez de só as 3 que 
 foto. São 8 endereços que o Google acha em vez de 3 — e achar no Google é o
 objetivo dela.
 
+### Não há barra de navegação
+
+O menu é uma **coluna fixa à esquerda que acompanha o site inteiro** — portada e
+categorias —, por isso mora em `app/layout.tsx` e não dentro de cada página. É
+como está no desenho: a lista ao lado de tudo, não de uma seção.
+
+No topo sobrou uma coisa só, **"Hacer un pedido"**, flutuando à direita. Não há
+navbar, e o botão flutuante de WhatsApp saiu junto: com o botão sempre visível no
+alto, eram dois atalhos para o mesmo lugar.
+
+Abaixo de `lg` não há coluna — a mesma lista abre pela barra de cima.
+
 ### A página é curta de propósito
 
 A cliente pediu "simples e estático", e a planta dela tem quatro blocos: as fotos
@@ -185,10 +197,10 @@ app/
   robots.ts, sitemap.ts
 components/
   Header                navbar-ilha + menu de categorias no mobile
+  Sidebar               a coluna fixa com o menu, em todo o site (vem do layout)
   Hero                  as duas fotos da loja, o título e a faixa de letreiro
   FotosTienda           fachada (foto) e interior (vídeo), com marcador no que faltar
-  Categorias            o bloco do desenho: menu lateral + fileira de ícones
-  MenuCategorias        a lista vertical (só lg pra cima)
+  Categorias            o bloco do desenho com a fileira de ícones
   IconosCategorias      a fileira igual à do letreiro da loja
   iconsCategorias       os 8 pictogramas, copiados do letreiro
   Galeria               as fotos de uma categoria (setas, teclado, miniaturas)

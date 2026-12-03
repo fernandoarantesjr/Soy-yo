@@ -39,7 +39,7 @@ export function Hero() {
         <div className="absolute inset-0 bg-[radial-gradient(140%_110%_at_25%_55%,transparent_35%,var(--vignette)_100%)]" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-5 pt-28 pb-12 sm:px-8 sm:pt-32 sm:pb-16">
+      <div className="relative mx-auto w-full max-w-5xl px-5 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-16">
         <motion.div {...rise(0.05)}>
           <FotosTienda />
         </motion.div>
@@ -95,7 +95,7 @@ export function Hero() {
 
       {/* Letrero: pegado al pie de la sección, de punta a punta, como la chapa de un local */}
       <motion.div {...rise(0.55)} className="relative border-t border-line bg-bg/80">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <a
             href={site.mapsUrl}
             target="_blank"
