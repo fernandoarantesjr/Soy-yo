@@ -81,7 +81,12 @@ function Marco({
 
   return (
     <div className="relative overflow-hidden rounded-2xl border border-line bg-bg-soft">
-      <div className="relative aspect-4/3">
+      {/*
+        Cuadrado, que es la proporción de la foto de la fachada. En un marco
+        4/3 el `object-cover` le comía 135px arriba y 135 abajo, y arriba está
+        justo el borde del cartel — o sea, lo único que no se puede cortar.
+      */}
+      <div className="relative aspect-square">
         {vacio ? (
           <Marcador texto={falta} />
         ) : (
