@@ -45,6 +45,10 @@ export function Contacto() {
             Escribinos por donde te quede{" "}
             <span className="font-extrabold text-gold">más cómodo</span>
           </h2>
+          <p className="mx-auto mt-5 max-w-md text-base leading-relaxed font-light text-fg/65">
+            El catálogo actualizado está en nuestras redes — el surtido cambia
+            seguido y ahí lo subimos primero.
+          </p>
         </Reveal>
 
         <ul className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">

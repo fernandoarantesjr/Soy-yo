@@ -37,14 +37,18 @@ export const site = {
   facebook: "",
 
   /**
-   * Las dos fotos de la tienda que abren la página: la fachada y el interior.
-   * ⚠️ PENDIENTE: falta la de la fachada. Mientras siga en `null`, en su lugar
-   * aparece un marcador visible — es a propósito, para que se note que falta
-   * y no quede un hueco silencioso en lo primero que se ve.
+   * Lo que abre la página: la fachada y el interior del local.
+   *
+   * El interior es un video corto, en loop y sin sonido — lo mandó la tienda.
+   * Si algún día no se quiere video, basta poner `interiorVideo` en `null` y
+   * queda la foto. Si falta cualquiera de los dos, en su lugar aparece un
+   * marcador visible, a propósito.
    */
   fotosTienda: {
-    fachada: null as string | null,
+    fachada: "/img/fachada.webp" as string | null,
     interior: "/img/tienda.webp" as string | null,
+    interiorVideo: "/video/tienda.mp4" as string | null,
+    interiorPoster: "/video/tienda-poster.webp" as string | null,
   },
 
   address: {

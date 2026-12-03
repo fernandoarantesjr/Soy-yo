@@ -1,56 +1,46 @@
 import Link from "next/link";
 import { categoriasActivas } from "@/content/categorias";
-import { categoriaMessage, waLink } from "@/lib/whatsapp";
 import { IconoDeCategoria } from "./iconsCategorias";
-import { WhatsAppIcon } from "./icons";
-import { Reveal } from "./Reveal";
 
 /**
- * La fila de pictogramas rotulados del medio del boceto.
+ * La fila de pictogramas — la misma del cartel de la tienda.
  *
- * Son iconos y no fotos, y eso resuelve algo: una categoría sin foto no queda
- * en falta. La foto tiene su momento adentro de la categoría; acá todas pesan
- * igual, que es como estaban dibujadas.
+ * Son iconos y no fotos, como en el local: trazo dorado, separados por filetes
+ * finos, con el rótulo en versalitas debajo. Eso resuelve algo de paso: una
+ * categoría sin foto no queda en falta, todas pesan igual, y la foto tiene su
+ * momento adentro de cada una.
  *
- * El "Consultar" al pie de cada una es el equivalente del botón CONSULTAR de
- * riocopamoda.com.br, la referencia que eligió la tienda: abre WhatsApp
- * diciendo qué estaba mirando la persona, sin precio ni stock de por medio.
+ * En pantalla chica la fila se arrastra de costado en vez de romperse en una
+ * grilla: así se lee como se lee el cartel, de izquierda a derecha.
  */
 export function IconosCategorias() {
   const categorias = categoriasActivas();
 
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-      {categorias.map((c, i) => (
-        <Reveal as="li" key={c.slug} delay={Math.min(i, 5) * 0.05}>
-          <div className="flex h-full flex-col rounded-2xl border border-line bg-bg-soft p-4 transition-colors hover:border-gold/45 sm:p-5">
-            <Link href={`/categoria/${c.slug}`} className="group flex flex-1 flex-col">
+    <div className="overflow-hidden rounded-2xl border border-line bg-bg-soft">
+      <ul className="no-scrollbar flex overflow-x-auto lg:overflow-visible">
+        {categorias.map((c, i) => (
+          <li
+            key={c.slug}
+            className={`shrink-0 basis-[5.5rem] sm:basis-[6.5rem] lg:shrink lg:basis-0 lg:grow ${
+              i > 0 ? "border-l border-gold/20" : ""
+            }`}
+          >
+            <Link
+              href={`/categoria/${c.slug}`}
+              className="group flex h-full flex-col items-center gap-3.5 px-2 py-6 text-center transition-colors hover:bg-gold/5 sm:px-3 sm:py-7"
+            >
               <IconoDeCategoria
                 icono={c.icono}
-                className="size-9 text-gold transition-transform duration-300 group-hover:scale-110 sm:size-10"
+                className="size-8 shrink-0 text-gold transition-transform duration-300 group-hover:scale-110 sm:size-9"
               />
-              <h3 className="mt-4 font-display text-base leading-tight font-bold tracking-[-0.02em] text-fg group-hover:text-gold-bright">
+              <span className="text-[0.625rem] leading-[1.35] font-medium tracking-[0.13em] text-fg/70 uppercase transition-colors group-hover:text-gold-bright">
                 {c.nombre}
-              </h3>
-              <p className="mt-1.5 flex-1 text-xs leading-relaxed font-light text-fg/65">
-                {c.blurb}
-              </p>
+              </span>
             </Link>
-
-            <a
-              href={waLink(categoriaMessage(c.nombre))}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-[0.6875rem] font-medium tracking-[0.12em] text-gold
-                         uppercase transition-colors hover:text-gold-bright"
-            >
-              <WhatsAppIcon className="size-3.5" />
-              Consultar
-              <span className="sr-only">por {c.nombre}, en WhatsApp</span>
-            </a>
-          </div>
-        </Reveal>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

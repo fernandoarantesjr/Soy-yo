@@ -21,12 +21,11 @@ export function Categorias() {
             <Laurel className="text-gold/70" />
             <span className="eyebrow mt-5 block text-gold">Nuestras categorías</span>
             <h2 className="mt-3 font-display text-[clamp(1.9rem,4.5vw,3.25rem)] leading-[0.95] font-light tracking-[-0.04em] text-fg">
-              Souvenirs, remeras y{" "}
-              <span className="font-extrabold text-gold">artesanía del Paraguay</span>
+              Lo que vas a encontrar{" "}
+              <span className="font-extrabold text-gold">en la tienda</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed font-light text-fg/70">
-              Entrá en cada categoría para ver fotos, o escribinos y te contamos qué
-              hay hoy en la tienda.
+              Las mismas ocho del cartel. Entrá en cualquiera para ver fotos.
             </p>
           </Reveal>
 

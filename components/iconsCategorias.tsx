@@ -2,113 +2,121 @@ import type { SVGProps } from "react";
 import type { IconoCategoria } from "@/content/categorias";
 
 /**
- * Los pictogramas de las categorías — la fila que la tienda dibujó en el medio
- * del boceto.
+ * Los pictogramas de las categorías.
  *
- * Son de trazo, no rellenos, en el mismo patrón que `components/icons.tsx`:
- * viewBox de 24, `stroke="currentColor"` y grosor 1.6, así heredan el color del
- * contexto y sirven igual en 20px o en 80px.
+ * No son inventados: son los mismos ocho que están pintados en el cartel de la
+ * tienda, en el mismo orden — camisetas, gorras, llaveros, pines, cerámica,
+ * arte ñandutí, banderas y aromaterapia. El cartel es la fuente: si alguna vez
+ * cambia, esto cambia con él.
+ *
+ * Trazo dorado sobre fondo oscuro, viewBox de 24 y grosor 1.4, igual que en el
+ * cartel y en el mismo patrón que `components/icons.tsx`.
  */
 
 const base: SVGProps<SVGSVGElement> = {
   viewBox: "0 0 24 24",
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.6,
+  strokeWidth: 1.4,
   strokeLinecap: "round",
   strokeLinejoin: "round",
   "aria-hidden": true,
 };
 
-function Camiseta(props: SVGProps<SVGSVGElement>) {
+function Camisetas(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M8.8 3.6 4.9 5.4a1 1 0 0 0-.57.99l.33 3.07a.6.6 0 0 0 .6.54H7v7.9a1.1 1.1 0 0 0 1.1 1.1h7.8a1.1 1.1 0 0 0 1.1-1.1V10h1.74a.6.6 0 0 0 .6-.54l.33-3.07a1 1 0 0 0-.57-.99L15.2 3.6" />
-      <path d="M8.8 3.6a3.2 3.2 0 0 0 6.4 0" />
+      <path d="M8.9 3.7 5.1 5.5a1 1 0 0 0-.56.98l.32 3a.6.6 0 0 0 .6.54h1.68v7.78a1.1 1.1 0 0 0 1.1 1.1h7.52a1.1 1.1 0 0 0 1.1-1.1V10.02h1.68a.6.6 0 0 0 .6-.54l.32-3a1 1 0 0 0-.56-.98L15.1 3.7" />
+      <path d="M8.9 3.7a3.1 3.1 0 0 0 6.2 0" />
     </svg>
   );
 }
 
-function Llavero(props: SVGProps<SVGSVGElement>) {
+/** Gorra de perfil, con la visera hacia la izquierda, como en el cartel. */
+function Gorras(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <circle cx="8.6" cy="8.6" r="4.1" />
-      <path d="M11.5 11.5 19.8 19.8M16.9 16.9l-1.9 1.9M19.8 19.8l1.4-1.4" />
+      <path d="M19.1 15.1a6.7 6.7 0 0 0-13.4 0" />
+      <path d="M5.7 15.1H3.3a1.5 1.5 0 0 0 0 3h15.3a1.5 1.5 0 0 0 1.5-1.5v-1.5z" />
+      <path d="M12.4 8.5v6.6" />
     </svg>
   );
 }
 
-function Gorra(props: SVGProps<SVGSVGElement>) {
+/** Argolla arriba y chapita abajo. */
+function Llaveros(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M4.6 14.4a7.4 7.4 0 0 1 14.8 0" />
-      <path d="M4.6 14.4h15.3a1.6 1.6 0 0 1 0 3.2H5.6a1 1 0 0 1-1-1z" />
-      <path d="M12 7v7.4" />
+      <circle cx="9.1" cy="6.5" r="3.3" />
+      <rect x="10" y="10.3" width="7.6" height="10.5" rx="3.8" />
+      <circle cx="13.8" cy="13.3" r="0.9" />
     </svg>
   );
 }
 
-function Bandera(props: SVGProps<SVGSVGElement>) {
+/** Pin redondo con la hojita al costado. */
+function Pines(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M5.2 3.2v17.6" />
-      <path d="M5.2 4.6h12.4l-2.1 3.5 2.1 3.5H5.2" />
+      <circle cx="10" cy="9.2" r="5.1" />
+      <path d="M13.3 12.9c2.6 0 4.7 2.1 4.7 4.7-2.6 0-4.7-2.1-4.7-4.7z" />
     </svg>
   );
 }
 
-/** Mate con bombilla — lo más cerca de una guampa en trazo simple. */
+/** El cántaro con la banda decorativa en el medio. */
 function Ceramica(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M7.6 9.4h8.8l-1 8.3a2.2 2.2 0 0 1-2.2 1.9h-2.4a2.2 2.2 0 0 1-2.2-1.9z" />
-      <path d="M6.5 9.4h11" />
-      <path d="m14.4 9.4 3.3-5.6" />
+      <path d="M9.6 3.8h4.8v1.9c0 .52.25 1.01.67 1.33A7.6 7.6 0 0 1 18 13.06v3.14a4.6 4.6 0 0 1-4.6 4.6h-2.8A4.6 4.6 0 0 1 6 16.2v-3.14a7.6 7.6 0 0 1 2.93-6.03c.42-.32.67-.81.67-1.33z" />
+      <path d="M6.5 11.5h11M6.3 13.9h11.4" />
     </svg>
   );
 }
 
-/** La trama radial del ñandutí, que es la artesanía más reconocible del país. */
-function Artesania(props: SVGProps<SVGSVGElement>) {
+/** El rombo tejido del ñandutí. */
+function ArteNanduti(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <circle cx="12" cy="12" r="8.2" />
-      <circle cx="12" cy="12" r="3.3" />
-      <path d="M12 3.8v4.9M12 15.3v4.9M3.8 12h4.9M15.3 12h4.9" />
-      <path d="m6.2 6.2 2.5 2.5M15.3 15.3l2.5 2.5M17.8 6.2l-2.5 2.5M8.7 15.3l-2.5 2.5" />
+      <path d="M12 2.4 21.6 12 12 21.6 2.4 12z" />
+      <path d="M12 6.6 17.4 12 12 17.4 6.6 12z" />
+      <path d="M12 10.1 13.9 12 12 13.9 10.1 12z" />
+      <path d="M12 2.4v4.2M12 17.4v4.2M2.4 12h4.2M17.4 12h4.2" />
     </svg>
   );
 }
 
-function Regalo(props: SVGProps<SVGSVGElement>) {
+/** Bandera flameando con el escudo. */
+function Banderas(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M4.2 9.6h15.6v9.8a1.4 1.4 0 0 1-1.4 1.4H5.6a1.4 1.4 0 0 1-1.4-1.4z" />
-      <path d="M3.2 6.6h17.6v3H3.2zM12 6.6v14.2" />
-      <path d="M12 6.6C10.8 4.4 9.6 3.2 8.4 3.5a1.7 1.7 0 0 0-.2 3.1M12 6.6c1.2-2.2 2.4-3.4 3.6-3.1a1.7 1.7 0 0 1 .2 3.1" />
+      <path d="M5.2 3.1v17.8" />
+      <path d="M5.2 4.9c3.5-1.5 7-1.5 10.5 0 1.25.53 2.55.64 3.9.33v7.4c-1.35.31-2.65.2-3.9-.33-3.5-1.5-7-1.5-10.5 0z" />
+      <circle cx="12.3" cy="8.7" r="1.6" />
     </svg>
   );
 }
 
-function Aroma(props: SVGProps<SVGSVGElement>) {
+/** Frasco con gotero y las hojitas al pie. */
+function Aromaterapia(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M10.3 7.1V4.4h3.4v2.7l2.4 3.3a3 3 0 0 1 .57 1.76V19a1.9 1.9 0 0 1-1.9 1.9H9.23A1.9 1.9 0 0 1 7.33 19v-6.84a3 3 0 0 1 .57-1.76z" />
-      <path d="M7.5 14.4h9" />
-      <path d="M9.3 2.6c.7.5.7 1.1 0 1.6M14.7 2.6c.7.5.7 1.1 0 1.6" />
+      <path d="M10.5 2.9h3v2.3h-3z" />
+      <path d="M9.8 5.2h4.4v2.05l1.38 1.77c.46.59.72 1.32.72 2.07v7.51A2.4 2.4 0 0 1 13.9 21h-3.8a2.4 2.4 0 0 1-2.4-2.4v-7.51c0-.75.26-1.48.72-2.07L9.8 7.25z" />
+      <path d="M16.3 18.1c2.1-.2 3.7-2 3.6-4.1-2.1.2-3.7 2-3.6 4.1z" />
     </svg>
   );
 }
 
 const iconos: Record<IconoCategoria, (p: SVGProps<SVGSVGElement>) => React.ReactElement> = {
-  camiseta: Camiseta,
-  llavero: Llavero,
-  gorra: Gorra,
-  bandera: Bandera,
+  camisetas: Camisetas,
+  gorras: Gorras,
+  llaveros: Llaveros,
+  pines: Pines,
   ceramica: Ceramica,
-  artesania: Artesania,
-  regalo: Regalo,
-  aroma: Aroma,
+  nanduti: ArteNanduti,
+  banderas: Banderas,
+  aromaterapia: Aromaterapia,
 };
 
 export function IconoDeCategoria({

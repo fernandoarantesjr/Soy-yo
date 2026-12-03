@@ -2,49 +2,97 @@ import Image from "next/image";
 import { site } from "@/content/site";
 
 /**
- * Las dos fotos que abren la página: la fachada y el interior de la tienda.
+ * Lo que abre la página: la fachada y el interior del local.
  *
- * Es lo primero del boceto que mandó la tienda, y tiene sentido: antes de
+ * Es lo primero del boceto que mandó la tienda, y tiene sentido — antes de
  * mostrar qué vende, mostrar que existe un local de verdad, con puerta y
- * dirección. Es también lo que Google muestra al costado de una ficha.
+ * dirección. Es también lo que Google pone al costado de una ficha.
  *
- * Mientras falte una de las dos, en su lugar va un marcador declarado — no un
- * hueco gris: así se ve qué falta sin que parezca que el sitio está roto.
+ * El interior es el video que mandó la tienda: en loop, mudo y sin controles.
+ * Quien pidió menos movimiento en su sistema ve la foto fija en su lugar — el
+ * video se esconde por CSS y abajo queda el póster.
  */
 export function FotosTienda() {
-  const marcos = [
-    { foto: site.fotosTienda.fachada, titulo: "Nuestra puerta", falta: "Foto de la fachada" },
-    { foto: site.fotosTienda.interior, titulo: "Por dentro", falta: "Foto del interior" },
-  ];
+  const { fachada, interior, interiorVideo, interiorPoster } = site.fotosTienda;
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4">
-      {marcos.map(({ foto, titulo, falta }) => (
-        <div
-          key={titulo}
-          className="relative overflow-hidden rounded-2xl border border-line bg-bg-soft"
-        >
-          <div className="relative aspect-4/3 sm:aspect-16/10">
-            {foto ? (
-              <>
-                <Image
-                  src={foto}
-                  alt={`${site.name} — ${titulo.toLowerCase()}`}
-                  fill
-                  sizes="(min-width: 640px) 46vw, 92vw"
-                  className="object-cover"
-                  priority
-                />
-                <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-3 py-1.5 text-[0.6875rem] font-medium text-white backdrop-blur-sm">
-                  {titulo}
-                </span>
-              </>
-            ) : (
-              <Marcador texto={falta} />
-            )}
-          </div>
-        </div>
-      ))}
+      <Marco titulo="Nuestra puerta" falta="Foto de la fachada">
+        {fachada ? (
+          <Image
+            src={fachada}
+            alt={`${site.name} — la fachada de la tienda en ${site.address.city}`}
+            fill
+            sizes="(min-width: 640px) 46vw, 46vw"
+            className="object-cover"
+            priority
+          />
+        ) : null}
+      </Marco>
+
+      <Marco titulo="Por dentro" falta="Foto del interior">
+        {interiorVideo ? (
+          <>
+            {interiorPoster ? (
+              <Image
+                src={interiorPoster}
+                alt={`${site.name} — el interior de la tienda`}
+                fill
+                sizes="(min-width: 640px) 46vw, 46vw"
+                className="object-cover"
+              />
+            ) : null}
+            <video
+              className="absolute inset-0 size-full object-cover motion-reduce:hidden"
+              src={interiorVideo}
+              poster={interiorPoster ?? undefined}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={`Recorrido por el interior de ${site.name}`}
+            />
+          </>
+        ) : interior ? (
+          <Image
+            src={interior}
+            alt={`${site.name} — el interior de la tienda`}
+            fill
+            sizes="(min-width: 640px) 46vw, 46vw"
+            className="object-cover"
+          />
+        ) : null}
+      </Marco>
+    </div>
+  );
+}
+
+function Marco({
+  titulo,
+  falta,
+  children,
+}: {
+  titulo: string;
+  falta: string;
+  children: React.ReactNode;
+}) {
+  const vacio = children === null;
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-line bg-bg-soft">
+      <div className="relative aspect-4/3">
+        {vacio ? (
+          <Marcador texto={falta} />
+        ) : (
+          <>
+            {children}
+            <span className="absolute bottom-3 left-3 z-10 rounded-full bg-black/55 px-3 py-1.5 text-[0.6875rem] font-medium text-white backdrop-blur-sm">
+              {titulo}
+            </span>
+          </>
+        )}
+      </div>
     </div>
   );
 }
@@ -66,9 +114,6 @@ function Marcador({ texto }: { texto: string }) {
         <circle cx="12" cy="12.5" r="3.4" />
       </svg>
       <span className="eyebrow px-3 text-gold/80">{texto}</span>
-      <span className="hidden px-6 text-xs leading-relaxed font-light text-fg/55 sm:block">
-        Nos falta esta foto para completar el encabezado
-      </span>
     </div>
   );
 }

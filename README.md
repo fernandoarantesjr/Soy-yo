@@ -27,7 +27,11 @@ Tudo está em [`content/site.ts`](content/site.ts), marcado com `⚠️ PENDIENT
 | **Domínio** | `site.url` ou a variável `NEXT_PUBLIC_SITE_URL` | Usado no card de preview do WhatsApp e no sitemap. |
 | **Logo em alta** | `public/img/logo.jpg` | O atual veio do Instagram e só tem 150×150. Trocar por PNG/SVG com fundo transparente. |
 | **Link do Facebook** | `site.facebook` | Enquanto estiver vazio, o botão do Facebook **não aparece em lugar nenhum** — de propósito: melhor um canal a menos que um link quebrado. |
-| **Foto da fachada** | `site.fotosTienda.fachada` | É a primeira das duas fotos do topo. Sem ela aparece um marcador tracejado, visível de propósito. A do interior já existe (`/img/tienda.webp`, vinda do Instagram) e também merece uma foto melhor. |
+
+As duas fotos do topo já chegaram: a fachada é `public/img/fachada.webp` e o
+interior é o vídeo `public/video/tienda.mp4`, em loop e mudo, que a loja mandou.
+Se faltar qualquer uma das duas, no lugar aparece um marcador tracejado — visível
+de propósito, pra ninguém achar que o site está quebrado.
 
 ## Como as categorias estão montadas
 
@@ -56,13 +60,36 @@ CONSULTAR, nenhum preço, um bloco longo de texto com as palavras de busca e as
 avaliações do Google em destaque. O que ainda falta copiar de lá são as
 avaliações, que dependem da ficha no Google que ela não criou.
 
+### As oito categorias são as do letreiro
+
+Não foram escolhidas por nós. **São as oito pintadas na fachada da loja**, na
+mesma ordem e com os mesmos nomes: camisetas, gorras, llaveros, pines, cerámica,
+arte ñandutí, banderas e aromaterapia paraguaya. O letreiro é a fonte — a loja já
+tinha decidido como cada coisa se chama e com que desenho se representa.
+
+Os pictogramas de `components/iconsCategorias.tsx` são cópia dos do letreiro, e a
+fileira na portada é montada igual: traço dourado, filetes finos separando, nome
+em versalitas embaixo.
+
 ### Ícone em vez de foto na portada
 
-A fileira do meio é de pictogramas, não de fotos, e isso não é só estética: com
-ícone, **categoria sem foto deixa de ser categoria vazia**. Todas pesam igual na
-portada, a foto tem seu momento dentro da categoria, e dá pra publicar as 8 que
-ela listou em vez de só as 4 que têm foto. São 8 endereços que o Google acha em
-vez de 4 — e achar no Google é o objetivo dela.
+A fileira é de pictogramas, não de fotos, e isso não é só estética: com ícone,
+**categoria sem foto deixa de ser categoria vazia**. Todas pesam igual, a foto tem
+seu momento dentro da categoria, e dá pra publicar as 8 em vez de só as 3 que têm
+foto. São 8 endereços que o Google acha em vez de 3 — e achar no Google é o
+objetivo dela.
+
+### A página é curta de propósito
+
+A cliente pediu "simples e estático", e a planta dela tem quatro blocos: as fotos
+da loja, o menu com as categorias, onde estamos com o mapa, e o contato. É isso
+que `app/page.tsx` monta, mais um bloco de texto corrido (`NuestraTienda`) que não
+está no desenho mas fica porque é o que alimenta a busca.
+
+Saíram no caminho: a faixa de palavras rolando, a seção de fechamento e o vídeo da
+Costanera que rodava atrás do hero — esse último porque o vídeo do interior da
+loja passou a contar a mesma coisa, só que sobre a loja. O arquivo continua em
+`public/video/` se um dia voltar.
 
 ### Por que rota e não modal
 
@@ -159,11 +186,11 @@ app/
 components/
   Header                navbar-ilha + menu de categorias no mobile
   Hero                  as duas fotos da loja, o título e a faixa de letreiro
-  FotosTienda           fachada e interior, com marcador no que faltar
+  FotosTienda           fachada (foto) e interior (vídeo), com marcador no que faltar
   Categorias            o bloco do desenho: menu lateral + fileira de ícones
   MenuCategorias        a lista vertical (só lg pra cima)
-  IconosCategorias      os 8 pictogramas rotulados, com "Consultar"
-  iconsCategorias       os desenhos dos pictogramas
+  IconosCategorias      a fileira igual à do letreiro da loja
+  iconsCategorias       os 8 pictogramas, copiados do letreiro
   Galeria               as fotos de uma categoria (setas, teclado, miniaturas)
   NuestraTienda         o texto corrido com as palavras de busca
   CanalesCatalogo       "o catálogo do dia está nas redes" — WhatsApp/IG/FB

@@ -30,22 +30,15 @@ export function NuestraTienda() {
             <p>
               <strong className="font-semibold text-fg">{site.name}</strong> es una
               tienda de souvenirs y recuerdos en el centro de {site.address.city},{" "}
-              {site.address.region}. Acá vas a encontrar remeras y remeritas
-              paraguayas, gorras bordadas, llaveros de cuero, banderas, cerámica para
-              el tereré, artesanía en madera y en ñandutí, aromaterapia y regalos
-              para llevar.
+              {site.address.region}. Acá vas a encontrar camisetas y remeras
+              paraguayas, gorras bordadas, llaveros de cuero, pines, cerámica para el
+              tereré, arte ñandutí, banderas y aromaterapia paraguaya.
             </p>
             <p>
-              Trabajamos con productos hechos en Paraguay, inspirados en nuestra
-              fauna, nuestra flora y nuestros paisajes. Cada pieza se elige pensando
-              en quien quiere llevarse algo de acá — para regalar, o para que la casa
-              tenga un pedacito de este país.
-            </p>
-            <p>
-              Estamos sobre {site.address.street}, a pasos del centro de{" "}
-              {site.address.city}. Atendemos de lunes a sábado, y por WhatsApp todos
-              los días. Si venís de paso por la ciudad, pasá a vernos: es el lugar
-              para llevarte el Paraguay en la valija.
+              Estamos sobre {site.address.street}, en el centro de{" "}
+              {site.address.city}, de lunes a sábado. Todo lo que tenemos está hecho
+              en Paraguay e inspirado en nuestra fauna, nuestra flora y nuestros
+              paisajes. Si venís de paso por la ciudad, pasá a vernos.
             </p>
           </div>
         </Reveal>
