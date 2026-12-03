@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { categoriasActivas } from "@/content/categorias";
+import { getDiccionario, type Idioma } from "@/content/i18n";
 import { IconoDeCategoria } from "./iconsCategorias";
 
 /**
@@ -13,7 +14,8 @@ import { IconoDeCategoria } from "./iconsCategorias";
  * En pantalla chica la fila se arrastra de costado en vez de romperse en una
  * grilla: así se lee como se lee el cartel, de izquierda a derecha.
  */
-export function IconosCategorias() {
+export function IconosCategorias({ lang }: { lang: Idioma }) {
+  const dic = getDiccionario(lang);
   const categorias = categoriasActivas();
 
   return (
@@ -27,7 +29,7 @@ export function IconosCategorias() {
             }`}
           >
             <Link
-              href={`/categoria/${c.slug}`}
+              href={`/${lang}/categoria/${c.slug}`}
               className="group flex h-full flex-col items-center gap-3.5 px-2 py-6 text-center transition-colors hover:bg-gold/5 sm:px-3 sm:py-7"
             >
               <IconoDeCategoria
@@ -35,7 +37,7 @@ export function IconosCategorias() {
                 className="size-8 shrink-0 text-gold transition-transform duration-300 group-hover:scale-110 sm:size-9"
               />
               <span className="text-[0.625rem] leading-[1.35] font-medium tracking-[0.13em] text-fg/70 uppercase transition-colors group-hover:text-gold-bright">
-                {c.nombre}
+                {dic.categoriasTexto[c.slug].nombre}
               </span>
             </Link>
           </li>

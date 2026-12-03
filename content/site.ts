@@ -1,14 +1,12 @@
 /**
  * Configuración general del sitio.
- * Todo lo que cambia con el tiempo (teléfono, horarios, dirección) vive acá.
+ *
+ * Acá vive lo que no cambia con el idioma: dirección, teléfono, links, horas en
+ * número. Todo lo que es texto está en `content/i18n/`, uno por idioma.
  */
 
 export const site = {
   name: "Soy Yo",
-  tagline: "Recuerdos que nos representan",
-  claim: "La esencia de Paraguay en cada detalle",
-  description:
-    "Remeras, suvenires y recuerdos hechos en Paraguay. Tienda en Encarnación, Itapúa.",
 
   /**
    * ⚠️ PENDIENTE: reemplazar por el número real de WhatsApp.
@@ -70,12 +68,16 @@ export const site = {
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Av.+Tom%C3%A1s+R.+Pereira+casi+Mcal.+Estigarribia,+Encarnaci%C3%B3n,+Paraguay&hl=es&z=16&output=embed",
 
+  /**
+   * Las horas, en número. El nombre del día sale del diccionario del idioma,
+   * por la clave `dia` — `09:00 – 13:00` se lee igual en los cuatro.
+   * `morning: null` significa cerrado.
+   */
   hours: [
-    { days: "Lunes a viernes", morning: "09:00 – 13:00", afternoon: "15:00 – 19:00" },
-    { days: "Sábado", morning: "09:00 – 13:00", afternoon: "15:00 – 19:00" },
-    { days: "Domingo", morning: "Cerrado", afternoon: null },
-  ],
-
-  /** Resumen corto de horario, para el header y el hero. */
-  hoursShort: "Lun a sáb · 09–13 / 15–19",
+    { dia: "semana", morning: "09:00 – 13:00", afternoon: "15:00 – 19:00" },
+    { dia: "sabado", morning: "09:00 – 13:00", afternoon: "15:00 – 19:00" },
+    { dia: "domingo", morning: null, afternoon: null },
+  ] as const,
 } as const;
+
+export type DiaHorario = (typeof site.hours)[number]["dia"];

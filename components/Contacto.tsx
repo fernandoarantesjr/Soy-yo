@@ -1,3 +1,4 @@
+import { fmt, getDiccionario, type Idioma } from "@/content/i18n";
 import { site } from "@/content/site";
 import { generalMessage, waLink } from "@/lib/whatsapp";
 import { FacebookIcon, InstagramIcon, Laurel, WhatsAppIcon } from "./icons";
@@ -9,12 +10,14 @@ import { Reveal } from "./Reveal";
  *
  * El de Facebook aparece recién cuando haya link cargado en content/site.ts.
  */
-export function Contacto() {
+export function Contacto({ lang }: { lang: Idioma }) {
+  const dic = getDiccionario(lang);
+
   const canales = [
     {
       nombre: "WhatsApp",
-      detalle: "Te respondemos todos los días",
-      href: waLink(generalMessage),
+      detalle: dic.contacto.whatsappDetalle,
+      href: waLink(generalMessage(lang)),
       Icono: WhatsAppIcon,
     },
     {
@@ -27,7 +30,7 @@ export function Contacto() {
       ? [
           {
             nombre: "Facebook",
-            detalle: site.name,
+            detalle: fmt(dic.contacto.facebookDetalle, { tienda: site.name }),
             href: site.facebook,
             Icono: FacebookIcon,
           },
@@ -36,18 +39,20 @@ export function Contacto() {
   ];
 
   return (
-    <section id="contacto" className="scroll-mt-24 border-t border-line px-5 py-20 sm:px-8 sm:py-24">
+    <section
+      id="contacto"
+      className="scroll-mt-24 border-t border-line px-5 py-20 sm:px-8 sm:py-24"
+    >
       <div className="mx-auto max-w-5xl">
         <Reveal className="text-center">
           <Laurel className="mx-auto h-4 w-24 text-gold/60" />
-          <span className="eyebrow mt-5 block text-gold">Contacto</span>
+          <span className="eyebrow mt-5 block text-gold">{dic.contacto.eyebrow}</span>
           <h2 className="mt-3 font-display text-[clamp(1.75rem,4vw,2.75rem)] leading-[1] font-light tracking-[-0.04em] text-fg">
-            Escribinos por donde te quede{" "}
-            <span className="font-extrabold text-gold">más cómodo</span>
+            {dic.contacto.tituloA}{" "}
+            <span className="font-extrabold text-gold">{dic.contacto.tituloB}</span>
           </h2>
           <p className="mx-auto mt-5 max-w-md text-base leading-relaxed font-light text-fg/65">
-            El catálogo actualizado está en nuestras redes — el surtido cambia
-            seguido y ahí lo subimos primero.
+            {dic.contacto.bajada}
           </p>
         </Reveal>
 

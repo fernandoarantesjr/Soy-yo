@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { fmt, getDiccionario, type Idioma } from "@/content/i18n";
 import { site } from "@/content/site";
 
 /**
@@ -12,16 +13,18 @@ import { site } from "@/content/site";
  * Quien pidió menos movimiento en su sistema ve la foto fija en su lugar — el
  * video se esconde por CSS y abajo queda el póster.
  */
-export function FotosTienda() {
+export function FotosTienda({ lang }: { lang: Idioma }) {
+  const dic = getDiccionario(lang);
   const { fachada, interior, interiorVideo, interiorPoster } = site.fotosTienda;
+  const valores = { tienda: site.name, ciudad: site.address.city };
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4">
-      <Marco titulo="Nuestra puerta" falta="Foto de la fachada">
+      <Marco titulo={dic.hero.nuestraPuerta} falta={dic.hero.faltaFachada}>
         {fachada ? (
           <Image
             src={fachada}
-            alt={`${site.name} — la fachada de la tienda en ${site.address.city}`}
+            alt={fmt(dic.hero.altFachada, valores)}
             fill
             sizes="(min-width: 640px) 46vw, 46vw"
             className="object-cover"
@@ -30,13 +33,13 @@ export function FotosTienda() {
         ) : null}
       </Marco>
 
-      <Marco titulo="Por dentro" falta="Foto del interior">
+      <Marco titulo={dic.hero.porDentro} falta={dic.hero.faltaInterior}>
         {interiorVideo ? (
           <>
             {interiorPoster ? (
               <Image
                 src={interiorPoster}
-                alt={`${site.name} — el interior de la tienda`}
+                alt={fmt(dic.hero.altInterior, valores)}
                 fill
                 sizes="(min-width: 640px) 46vw, 46vw"
                 className="object-cover"
@@ -51,13 +54,13 @@ export function FotosTienda() {
               loop
               playsInline
               preload="metadata"
-              aria-label={`Recorrido por el interior de ${site.name}`}
+              aria-label={fmt(dic.hero.recorridoInterior, valores)}
             />
           </>
         ) : interior ? (
           <Image
             src={interior}
-            alt={`${site.name} — el interior de la tienda`}
+            alt={fmt(dic.hero.altInterior, valores)}
             fill
             sizes="(min-width: 640px) 46vw, 46vw"
             className="object-cover"

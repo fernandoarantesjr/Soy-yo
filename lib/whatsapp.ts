@@ -1,3 +1,4 @@
+import { fmt, getDiccionario, type Idioma } from "@/content/i18n";
 import { site } from "@/content/site";
 
 /** Arma el link de WhatsApp con el mensaje ya escrito. */
@@ -6,25 +7,25 @@ export function waLink(message: string) {
 }
 
 /**
- * Mensaje de los botones de contacto.
+ * Mensaje de los botones de contacto, en el idioma que está mirando la persona.
  *
- * Antes había un segundo mensaje con el nombre de la pieza adentro. Salió
- * junto con la venta por pieza: el sitio ya no vende, muestra. Quien escribe
- * llega con una consulta abierta y la tienda responde con lo que hay hoy.
+ * Va en su idioma a propósito: además de sonar natural, le avisa a la tienda en
+ * qué lengua habla quien escribe, antes de la primera respuesta.
  */
-export const generalMessage = `¡Hola ${site.name}! 👋 Vi la web y quería hacer una consulta.`;
+export function generalMessage(lang: Idioma) {
+  return fmt(getDiccionario(lang).whatsapp.general, { tienda: site.name });
+}
 
 /**
  * Consulta por una categoría.
  *
- * Es el "CONSULTAR" de cada categoría: quien escribe llega diciendo qué estaba
+ * Es el "Consultar" de cada categoría: quien escribe llega diciendo qué estaba
  * mirando, y la tienda responde con lo que hay hoy. Sin precio y sin pieza
  * adentro — eso es justamente lo que la tienda no quiere mantener en el sitio.
- *
- * Va con "consultar por" y no con "me interesan las", porque los nombres mezclan
- * plural ("Gorras") y singular ("Cerámica") y así no hay que conjugar nada.
  */
-export function categoriaMessage(nombre: string) {
-  return `¡Hola ${site.name}! 👋 Vi la web y quería consultar por ${nombre}. ¿Qué tenés disponible?`;
+export function categoriaMessage(lang: Idioma, categoria: string) {
+  return fmt(getDiccionario(lang).whatsapp.categoria, {
+    tienda: site.name,
+    categoria,
+  });
 }
-

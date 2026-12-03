@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { fmt, getDiccionario, type Idioma } from "@/content/i18n";
 import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
 import { FotosTienda } from "./FotosTienda";
@@ -16,8 +17,9 @@ import { ClockIcon, InstagramIcon, PinIcon } from "./icons";
  * interior de la tienda, que cuenta algo de la tienda en vez de la ciudad. El
  * archivo sigue en `public/video/` por si alguna vez vuelve.
  */
-export function Hero() {
+export function Hero({ lang }: { lang: Idioma }) {
   const reduced = useReducedMotion();
+  const dic = getDiccionario(lang);
 
   const rise = (delay: number) =>
     reduced
@@ -40,7 +42,7 @@ export function Hero() {
 
       <div className="relative mx-auto w-full max-w-5xl px-5 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-16">
         <motion.div {...rise(0.05)}>
-          <FotosTienda />
+          <FotosTienda lang={lang} />
         </motion.div>
 
         {/*
@@ -56,7 +58,7 @@ export function Hero() {
               {site.name}
             </span>
             <span className="mt-2.5 block font-display text-[clamp(1.05rem,2.6vw,1.6rem)] leading-tight font-light tracking-[-0.02em] text-gold">
-              Tienda de souvenirs en {site.address.city}
+              {fmt(dic.hero.subtitulo, { ciudad: site.address.city })}
             </span>
           </h1>
         </motion.div>
@@ -65,16 +67,12 @@ export function Hero() {
           {...rise(0.3)}
           className="mt-7 flex max-w-xl flex-col gap-1.5 text-base leading-relaxed font-light text-fg/75 sm:text-[1.0625rem]"
         >
-          <p>Recuerdos que nos representan.</p>
-          <p>Llevá contigo lo mejor de nuestro país.</p>
-          <p>
-            Productos hechos en Paraguay, inspirados en la fauna, la flora y el
-            paisaje.
-          </p>
+          {dic.hero.frases.map((frase) => (
+            <p key={frase}>{frase}</p>
+          ))}
         </motion.div>
 
         <div className="mt-9">
-
           <motion.div {...rise(0.44)} className="flex flex-wrap items-center gap-3">
             <a
               href="#categorias"
@@ -82,17 +80,18 @@ export function Hero() {
                          text-sm leading-none font-medium text-on-gold transition-colors duration-300
                          hover:bg-gold-fill-hover active:scale-[0.98] sm:px-7 sm:py-4 sm:text-[0.9375rem]"
             >
-              Ver qué tenemos
+              {dic.hero.verCategorias}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
                 <path d="M12 5v14M6 13l6 6 6-6" />
               </svg>
             </a>
             <WhatsAppButton
-              message={generalMessage}
+              message={generalMessage(lang)}
               variant="outline"
+              srLabel={dic.comun.abreWhatsApp}
               className="!px-5 !py-3.5 !text-sm sm:!px-7 sm:!py-4 sm:!text-[0.9375rem]"
             >
-              Escribinos
+              {dic.hero.escribinos}
             </WhatsAppButton>
           </motion.div>
         </div>
@@ -109,7 +108,7 @@ export function Hero() {
           >
             <PinIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
             <span className="min-w-0">
-              <span className="eyebrow block text-fg/60">Dónde estamos</span>
+              <span className="eyebrow block text-fg/60">{dic.hero.dondeEstamos}</span>
               <span className="mt-1.5 block text-sm leading-snug text-fg group-hover:text-gold-bright">
                 {site.address.street}
               </span>
@@ -119,9 +118,9 @@ export function Hero() {
           <div className="flex items-start gap-3 px-5 py-4 sm:px-8 sm:py-5">
             <ClockIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
             <span className="min-w-0">
-              <span className="eyebrow block text-fg/60">Horario</span>
+              <span className="eyebrow block text-fg/60">{dic.hero.horario}</span>
               <span className="mt-1.5 block text-sm leading-snug text-fg">
-                {site.hoursShort}
+                {dic.hero.horarioCorto}
               </span>
             </span>
           </div>
@@ -134,7 +133,7 @@ export function Hero() {
           >
             <InstagramIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
             <span className="min-w-0">
-              <span className="eyebrow block text-fg/60">Seguinos</span>
+              <span className="eyebrow block text-fg/60">{dic.hero.seguinos}</span>
               <span className="mt-1.5 block text-sm leading-snug text-fg group-hover:text-gold-bright">
                 {site.instagramHandle}
               </span>

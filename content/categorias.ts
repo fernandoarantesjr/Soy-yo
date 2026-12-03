@@ -1,20 +1,30 @@
 /**
  * Las categorías de la tienda.
  *
- * **Son las ocho del cartel de la tienda, en el mismo orden y con los mismos
- * nombres.** El cartel es la fuente: ahí la tienda ya decidió cómo se llama
- * cada cosa y con qué dibujo se representa. Si el cartel cambia, esto cambia.
+ * **Son las ocho del cartel de la tienda, en el mismo orden.** El cartel es la
+ * fuente: ahí la tienda ya decidió qué vende y con qué dibujo se representa
+ * cada cosa. Si el cartel cambia, esto cambia.
  *
- * De acá salen el menú lateral, la fila de iconos de la portada, las rutas
- * `/categoria/<slug>`, el sitemap y el `<title>` de cada página.
+ * Acá vive solo lo que no tiene idioma — el slug, el pictograma y las fotos.
+ * Los nombres y descripciones están en `content/i18n/`, uno por idioma.
  *
  * El sitio NO es una tienda online. Muestra qué tipo de cosas vende Soy Yo;
  * la venta pasa por WhatsApp, Instagram y Facebook, que es donde el catálogo
- * se mantiene al día. Por eso acá no hay precio ni stock: lo que cambia todas
- * las semanas no vive en el sitio.
+ * se mantiene al día. Por eso acá no hay precio ni stock.
  */
 
-/** Los pictogramas del cartel. El dibujo de cada uno está en `components/iconsCategorias.tsx`. */
+/** Los ocho slugs del cartel. Son los mismos en los cuatro idiomas. */
+export type CategoriaSlug =
+  | "camisetas"
+  | "gorras"
+  | "llaveros"
+  | "pines"
+  | "ceramica"
+  | "arte-nanduti"
+  | "banderas"
+  | "aromaterapia";
+
+/** Los pictogramas del cartel. El dibujo está en `components/iconsCategorias.tsx`. */
 export type IconoCategoria =
   | "camisetas"
   | "gorras"
@@ -26,16 +36,8 @@ export type IconoCategoria =
   | "aromaterapia";
 
 export type Categoria = {
-  /** Va en la URL: /categoria/<slug>. No cambiarlo después de publicar. */
-  slug: string;
-  /** Nombre corto, el del menú. Es el del cartel. */
-  nombre: string;
-  /** Título de la página, el que lee Google. Conviene que incluya "Paraguay". */
-  titulo: string;
-  /** Descripción para Google y para el encabezado de la página. */
-  descripcion: string;
-  /** Una línea suelta, para el menú y la tarjeta. */
-  blurb: string;
+  /** Va en la URL: /<idioma>/categoria/<slug>. No cambiarlo después de publicar. */
+  slug: CategoriaSlug;
   /** Cuál de los pictogramas del cartel le toca. */
   icono: IconoCategoria;
   /**
@@ -58,22 +60,12 @@ export type Categoria = {
 export const categorias: Categoria[] = [
   {
     slug: "camisetas",
-    nombre: "Camisetas",
-    titulo: "Camisetas y remeras paraguayas",
-    descripcion:
-      "Camisetas estampadas con la bandera y diseños de nuestra fauna, y remeritas para los más chicos.",
-    blurb: "Estampadas, de todos los talles.",
     icono: "camisetas",
     fotos: ["/img/recorte/remeras.webp", "/img/recorte/infantil.webp"],
     activa: true,
   },
   {
     slug: "gorras",
-    nombre: "Gorras",
-    titulo: "Gorras y kepis del Paraguay",
-    descripcion:
-      "Gorras bordadas con la bandera y el nombre del Paraguay, en rojo, azul, azul marino y blanco.",
-    blurb: "Bordadas, en cuatro colores.",
     icono: "gorras",
     fotos: [
       "/img/recorte/kepis/rojo-1.webp",
@@ -97,70 +89,15 @@ export const categorias: Categoria[] = [
   },
   {
     slug: "llaveros",
-    nombre: "Llaveros",
-    titulo: "Llaveros de cuero del Paraguay",
-    descripcion:
-      "Llaveros de cuero grabados con Encarnación y el Paraguay. El recuerdo más fácil de llevar.",
-    blurb: "De cuero, con grabado.",
     icono: "llaveros",
     fotos: ["/img/recorte/llaveros.webp"],
     activa: true,
   },
-  {
-    slug: "pines",
-    nombre: "Pines",
-    titulo: "Pines del Paraguay",
-    descripcion:
-      "Pines con la bandera y símbolos paraguayos, en varios tamaños. Para la mochila, el saco o la gorra.",
-    blurb: "Chiquitos, para llevar puestos.",
-    icono: "pines",
-    fotos: [],
-    activa: true,
-  },
-  {
-    slug: "ceramica",
-    nombre: "Cerámica",
-    titulo: "Cerámica paraguaya y piezas para el tereré",
-    descripcion:
-      "Cántaros, guampas y piezas de cerámica paraguaya, para el tereré y para decorar la casa.",
-    blurb: "Para el tereré y para la casa.",
-    icono: "ceramica",
-    fotos: [],
-    activa: true,
-  },
-  {
-    slug: "arte-nanduti",
-    nombre: "Arte ñandutí",
-    titulo: "Arte ñandutí, el encaje paraguayo",
-    descripcion:
-      "Piezas en ñandutí, el encaje tejido a mano que es el arte más reconocible del Paraguay.",
-    blurb: "Tejido a mano, hilo por hilo.",
-    icono: "nanduti",
-    fotos: [],
-    activa: true,
-  },
-  {
-    slug: "banderas",
-    nombre: "Banderas",
-    titulo: "Banderas y banderines del Paraguay",
-    descripcion:
-      "Banderas y banderines paraguayos, para la casa, el auto y la cancha.",
-    blurb: "Para la casa y la cancha.",
-    icono: "banderas",
-    fotos: [],
-    activa: true,
-  },
-  {
-    slug: "aromaterapia",
-    nombre: "Aromaterapia",
-    titulo: "Aromaterapia paraguaya",
-    descripcion:
-      "Aceites, sahumerios y aromas paraguayos para perfumar la casa.",
-    blurb: "Aromas para la casa.",
-    icono: "aromaterapia",
-    fotos: [],
-    activa: true,
-  },
+  { slug: "pines", icono: "pines", fotos: [], activa: true },
+  { slug: "ceramica", icono: "ceramica", fotos: [], activa: true },
+  { slug: "arte-nanduti", icono: "nanduti", fotos: [], activa: true },
+  { slug: "banderas", icono: "banderas", fotos: [], activa: true },
+  { slug: "aromaterapia", icono: "aromaterapia", fotos: [], activa: true },
 ];
 
 /**

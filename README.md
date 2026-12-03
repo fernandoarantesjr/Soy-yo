@@ -122,6 +122,52 @@ parecem número de etiqueta). Saíram no mesmo dia, junto com a venda por peça,
 quando a cliente explicou o modelo dela. Os valores continuam no commit `aa28c72`
 se algum dia precisarem voltar.
 
+## Quatro idiomas
+
+Espanhol, **português do Brasil, inglês e alemão**. A loja fica na fronteira:
+boa parte de quem compra souvenir em Encarnación atravessa a ponte, e o Paraguai
+tem colônia e turismo alemão.
+
+Não é só tradução. O objetivo da loja é aparecer na busca, e **busca é por
+idioma** — um brasileiro procura "lembrancinhas Paraguai", não "souvenirs
+Paraguay". Por isso cada idioma tem URL própria, com título, descrição e
+`hreflang` próprios.
+
+- **As URLs levam prefixo**: `/es`, `/pt`, `/en`, `/de`. O domínio puro
+  redireciona pro espanhol, com 307 e não 308 — um 308 fica gravado no navegador
+  de quem visitou e amarraria a raiz pra sempre.
+- **Os slugs são os mesmos nos quatro**: `/de/categoria/gorras`. O seletor troca
+  só o primeiro segmento, então quem está numa categoria continua nela ao trocar
+  de idioma. Se um dia os slugs forem traduzidos, o seletor precisa de um mapa.
+- **O layout raiz mora em `app/[lang]/layout.tsx`**, dentro do segmento dinâmico.
+  O Next permite, e é a única forma de o `<html lang>` mudar por idioma.
+- `sitemap.ts` e `robots.ts` ficam fora do `[lang]`, porque respondem em
+  `/sitemap.xml` e `/robots.txt`.
+- As rotas declaram `export const instant = false`. Elas leem `params` pra saber
+  o idioma e, com `cacheComponents` ligado, o Next avisa que isso impede o shell
+  instantâneo. Como tudo é gerado no build, bloquear é o certo — e some o aviso.
+
+### Mexer nos textos
+
+Tudo está em `content/i18n/`, um arquivo por idioma, todos tipados como
+`Diccionario`. **Se faltar uma chave em qualquer idioma, o build quebra** — é a
+rede que evita tradução pela metade sem ninguém perceber.
+
+Os textos guardam buracos no formato `{nome}` em vez de funções, pra o
+dicionário continuar sendo dado puro: dá pra ler, comparar e mandar traduzir sem
+olhar código. Quem preenche é o `fmt()`.
+
+`content/categorias.ts` ficou só com o que não tem idioma: slug, pictograma e
+fotos. `content/site.ts`, só com endereço, links e as horas em número.
+
+**O alemão e o inglês foram escritos aqui, em registro curto.** Antes de
+publicar vale um nativo ler — principalmente o alemão, que é mais comprido e é
+onde o layout aperta.
+
+A mensagem do WhatsApp sai no idioma de quem está lendo. Além de soar natural,
+avisa a loja em que língua a pessoa fala antes da primeira resposta. **Vale
+confirmar com a loja se eles atendem em inglês e alemão.**
+
 ## Trocar fotos e categorias
 
 Tudo está em [`content/categorias.ts`](content/categorias.ts). Cada categoria:
@@ -191,13 +237,15 @@ apontando pro repositório, ou em qualquer host que rode Node.
 
 ```
 app/
-  layout.tsx            SEO, fontes, dados estruturados
-  page.tsx              a portada
-  categoria/[slug]/     uma página estática por categoria
-  robots.ts, sitemap.ts
+  [lang]/
+    layout.tsx          SEO por idioma, fontes, dados estruturados, <html lang>
+    page.tsx            a portada
+    categoria/[slug]/   uma página estática por categoria e por idioma
+  robots.ts, sitemap.ts (fora do [lang], de propósito)
 components/
   Header                navbar-ilha + menu de categorias no mobile
   Sidebar               a coluna fixa com o menu, em todo o site (vem do layout)
+  SelectorIdioma        ES/PT/EN/DE, trocando só o primeiro segmento da URL
   Hero                  as duas fotos da loja, o título e a faixa de letreiro
   FotosTienda           fachada (foto) e interior (vídeo), com marcador no que faltar
   Categorias            o bloco do desenho com a fileira de ícones
@@ -210,7 +258,9 @@ components/
   Visitanos, Cierre, Footer, WhatsAppFab
   Reveal                aparição suave ao entrar na tela
 content/site.ts         telefone, endereço, horários, links   ← o que mais muda
-content/categorias.ts   as categorias e suas fotos            ← o que mais muda
+content/categorias.ts   slugs, pictogramas e fotos
+content/i18n/           os textos, um arquivo por idioma      ← o que mais muda
+lib/hreflang.ts         o mapa de alternates de cada rota
 lib/whatsapp.ts         monta os links wa.me com a mensagem pronta
 public/img/             as fotos originais
 public/img/recorte/     as mesmas, com o fundo removido       ← é o que o site usa

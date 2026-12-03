@@ -14,7 +14,14 @@ export const THEME_KEY = "soyyo-theme";
  * Qual ícone aparece é decidido por CSS a partir do `data-theme`, não por
  * estado do React — senão o botão nasceria com o ícone errado e piscaria.
  */
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({
+  etiqueta,
+  className = "",
+}: {
+  /** El texto del botón, ya en el idioma de la página. */
+  etiqueta: string;
+  className?: string;
+}) {
   const toggle = () => {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -30,8 +37,8 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Cambiar entre modo claro y oscuro"
-      title="Cambiar entre modo claro y oscuro"
+      aria-label={etiqueta}
+      title={etiqueta}
       className={`flex size-9 shrink-0 items-center justify-center rounded-full border border-line
                   text-fg/60 transition-colors duration-300 hover:border-gold/50 hover:text-gold
                   sm:size-10 ${className}`}
