@@ -1,15 +1,21 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { categoriasActivas } from "@/content/categorias";
 import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
 import { ThemeToggle } from "./ThemeToggle";
 import { WhatsAppButton } from "./WhatsAppButton";
 
+/**
+ * Los enlaces van con "/" adelante a propósito: desde una página de categoría,
+ * un "#categorias" pelado no lleva a ningún lado.
+ */
 const links = [
-  { href: "#vitrina", label: "Vitrina" },
-  { href: "#visitanos", label: "Visitanos" },
+  { href: "/#categorias", label: "Categorías" },
+  { href: "/#visitanos", label: "Visitanos" },
 ];
 
 /**
@@ -18,6 +24,8 @@ const links = [
  */
 export function Header() {
   const [docked, setDocked] = useState(false);
+  const [abierto, setAbierto] = useState(false);
+  const categorias = categoriasActivas();
 
   useEffect(() => {
     const onScroll = () => setDocked(window.scrollY > 40);
@@ -36,7 +44,7 @@ export function Header() {
             : "max-w-7xl border border-transparent bg-transparent px-2 py-3 shadow-none sm:px-5 sm:py-4"
         }`}
       >
-        <a href="#top" className="flex items-center gap-3" aria-label={`${site.name} — inicio`}>
+        <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} — inicio`}>
           <Image
             src="/img/logo.jpg"
             alt=""
@@ -58,11 +66,11 @@ export function Header() {
               {site.address.city}, PY
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Secciones">
           {links.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="relative text-sm text-fg/70 transition-colors duration-300 hover:text-fg
@@ -70,7 +78,7 @@ export function Header() {
                          after:transition-all after:duration-300 hover:after:w-full"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -84,8 +92,61 @@ export function Header() {
             <span className="hidden sm:inline">Hacer un pedido</span>
             <span className="sm:hidden">Pedir</span>
           </WhatsAppButton>
+
+          {/* Menú de categorías para pantallas chicas, donde la nav no entra */}
+          <button
+            type="button"
+            onClick={() => setAbierto((v) => !v)}
+            aria-expanded={abierto}
+            aria-controls="menu-movil"
+            aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
+            className="flex size-10 items-center justify-center rounded-full border border-line
+                       text-fg/75 transition-colors hover:border-gold/50 hover:text-gold lg:hidden"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              className="size-[18px]"
+              aria-hidden="true"
+            >
+              {abierto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {abierto ? (
+        <div
+          id="menu-movil"
+          className="mx-auto mt-2 max-w-5xl rounded-2xl border border-line bg-bg/95 p-3 shadow-[var(--shadow-float)] backdrop-blur-xl lg:hidden"
+        >
+          <ul className="grid grid-cols-2 gap-2">
+            {categorias.map((c) => (
+              <li key={c.slug}>
+                <Link
+                  href={`/categoria/${c.slug}`}
+                  onClick={() => setAbierto(false)}
+                  className="block rounded-xl border border-line px-4 py-3 text-sm text-fg/80
+                             transition-colors hover:border-gold/55 hover:bg-gold/10 hover:text-gold-bright"
+                >
+                  {c.nombre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/#visitanos"
+            onClick={() => setAbierto(false)}
+            className="mt-2 block rounded-xl border border-line px-4 py-3 text-center text-sm text-fg/80
+                       transition-colors hover:border-gold/55 hover:bg-gold/10 hover:text-gold-bright"
+          >
+            Dónde estamos
+          </Link>
+        </div>
+      ) : null}
     </header>
   );
 }

@@ -3,8 +3,10 @@
 Landing em espanhol para a **Soy Yo** (@soyyopy), loja de remeras personalizadas,
 suvenires e recuerdos em Encarnación, Paraguai.
 
-A página inteira existe para uma coisa: a pessoa ver a peça, tocar no botão e cair
-no WhatsApp da loja **com a mensagem já escrita dizendo qual peça ela quer**.
+A página existe para duas coisas: **a loja ser achada no Google** e a pessoa saber
+onde ela fica e o que ela vende. A venda acontece no WhatsApp, no Instagram e no
+Facebook — não aqui dentro. Isso é decisão da loja, e está explicado em
+[Como as categorias estão montadas](#como-as-categorias-estão-montadas).
 
 ## Rodar
 
@@ -24,96 +26,87 @@ Tudo está em [`content/site.ts`](content/site.ts), marcado com `⚠️ PENDIENT
 | **Link do Google Maps** | `site.mapsUrl` / `site.mapsEmbedUrl` | Se a loja tiver ficha no Google Business, pegar o link em Compartilhar → Copiar vínculo (e "Insertar un mapa" pro embed). Com o endereço sozinho o mapa centraliza o bairro, mas não crava o pin. |
 | **Domínio** | `site.url` ou a variável `NEXT_PUBLIC_SITE_URL` | Usado no card de preview do WhatsApp e no sitemap. |
 | **Logo em alta** | `public/img/logo.jpg` | O atual veio do Instagram e só tem 150×150. Trocar por PNG/SVG com fundo transparente. |
+| **Link do Facebook** | `site.facebook` | Enquanto estiver vazio, o botão do Facebook **não aparece em lugar nenhum** — de propósito: melhor um canal a menos que um link quebrado. |
+| **Foto da fachada** | `site.fotosTienda.fachada` | É a primeira das duas fotos do topo. Sem ela aparece um marcador tracejado, visível de propósito. A do interior já existe (`/img/tienda.webp`, vinda do Instagram) e também merece uma foto melhor. |
 
-## Como a vitrine está montada
+## Como as categorias estão montadas
 
-São duas partes, alimentadas pela **mesma lista**:
+O site **não é uma loja online**. Ele mostra que tipo de coisa a Soy Yo vende e
+manda a pessoa pros canais onde a loja atende de verdade.
 
-1. **Carrossel "Lo más pedido"** — passa sozinho e devagar, em loop infinito. Dá pra
-   arrastar com o dedo ou o mouse a qualquer momento; aí ele para e volta a andar
-   sozinho depois de 2,5 s. Mostra só as peças marcadas com `destacado: true`.
-2. **Catálogo completo** — a grade com **todas** as peças, destacadas ou não.
+A decisão é da cliente e o motivo dela é bom: o estoque muda toda semana ("essa
+loucura de fornecedor", nas palavras dela), e catálogo com preço dentro do site
+vira obrigação de atualizar. No Instagram, no Facebook e no catálogo do WhatsApp
+ela mexe sozinha, quando quiser.
 
-O ideal são 5 ou 6 destacadas. Com menos o carrossel fica vazio; com mais deixa de ser
-uma seleção. A velocidade do passeio é a constante `SPEED` em
-[`components/Destacados.tsx`](components/Destacados.tsx) (px por segundo).
+Então:
 
-## O detalhe da peça
+- **A portada** lista as categorias que têm foto, cada uma levando pra sua página.
+- **Cada categoria é uma rota de verdade** — `/categoria/gorras`, `/categoria/remeras` —
+  gerada no build, com título e descrição próprios e entrada no sitemap.
+- **Nada tem preço nem botão de compra.** Todo caminho termina em WhatsApp,
+  Instagram ou Facebook, e o bloco `CanalesCatalogo` repete isso no fim de cada
+  categoria.
 
-Clicar num card abre o detalhe: galeria de fotos, seletor de cor ou modelo, e o
-botão de WhatsApp. **A opção escolhida entra na mensagem** — quem pede um kepi
-azul manda "Kepis Paraguay (Azul)", e a loja não precisa perguntar qual era.
+### Por que rota e não modal
 
-Detalhes que não são óbvios:
+A versão anterior abria a peça num `<dialog>`. Modal não tem URL, então o Google
+nunca via o que havia lá dentro. Como o objetivo declarado da loja é **ser achada
+na busca**, cada categoria precisa ser endereçável: é a diferença entre ter uma
+URL pra "llaveros de cuero del Paraguay" e não ter nenhuma.
 
-- É o elemento `<dialog>` do navegador, não uma div fingindo de modal. Daí vêm de
-  graça o fechar no Esc, o foco preso dentro e o fundo inerte.
-- **Um diálogo só serve a vitrine inteira.** Fosse um por card, a página carregaria
-  vinte deles no DOM para mostrar um. O estado mora no provedor e os cards só pedem
-  "abre essa peça".
-- A `key={pieza.id}` no conteúdo remonta o componente a cada peça. É o que zera a
-  variante e a foto escolhidas **sem** um efeito copiando prop para estado — que é
-  o que o lint do React reclama, com razão.
-- `cantidadFotos` mora em `content/pieces.ts`, não no componente. Função exportada
-  de um arquivo `"use client"` não pode ser chamada pelo servidor, e a grade é
-  renderizada no servidor.
+Não dá pra usar `dynamicParams = false` nessas rotas — o Next recusa quando
+`cacheComponents` está ligado no `next.config.ts`. Quem garante o 404 é o
+`notFound()` dentro da página.
 
-## Preços
+### Por que não há preço
 
-Aparecem no card, no carrossel e no detalhe. O interruptor é `mostrarPrecios` em
-`content/site.ts`, e o preço de cada peça é o campo `precio`, em guaraníes.
+Houve preço no card, no carrossel e no detalhe, com os valores confirmados como
+**preço de venda** em 02/12/2026 (a dúvida era legítima: `275.600` e `112.500` não
+parecem número de etiqueta). Saíram no mesmo dia, junto com a venda por peça,
+quando a cliente explicou o modelo dela. Os valores continuam no commit `aa28c72`
+se algum dia precisarem voltar.
 
-Os valores vieram dos nomes das pastas do Drive da loja. Vale registrar a dúvida
-que levantei e foi respondida em 02/12/2026: `275.600` e `112.500` não parecem
-número de etiqueta, e pareciam preço de custo — o Fernando confirmou que **são de
-venda**. Se algum dia alguém estranhar de novo, está respondido.
+## Trocar fotos e categorias
 
-Peça sem `precio` mostra **"Consultar"** no lugar, que é melhor que um buraco no
-meio da grade. Hoje são duas: *Remeritas infantiles* e *Llaveros de cuero*, que
-não vieram na lista do Drive.
-
-O preço **não** entra na mensagem do WhatsApp de propósito: preço muda, e uma
-mensagem com valor velho vira discussão no atendimento.
-
-## Trocar as fotos e as peças da vitrine
-
-As peças ficam em [`content/pieces.ts`](content/pieces.ts) — é uma lista. Pra cada peça:
-
-1. Colocar a foto em `public/img/` (vertical, no mínimo 1000px de largura)
-2. Editar ou acrescentar um item na lista
+Tudo está em [`content/categorias.ts`](content/categorias.ts). Cada categoria:
 
 ```ts
 {
-  id: "termos",                       // único, qualquer texto
-  name: "Termos y mates",             // aparece no card E na mensagem do WhatsApp
-  blurb: "Una línea contando la pieza.",
-  image: "/img/piezas/termos/azul-1.webp",  // capa do card
-  alt: "Descrição da foto, pra acessibilidade e pro Google",
-  badge: "Nuevo",                     // opcional, a etiqueta dourada
-  destacado: true,                    // opcional, sobe pro carrossel de cima
-  precio: 120000,                     // opcional, em guaraníes (hoje não aparece)
-
-  // Opção A: a peça tem cores ou modelos
-  variantLabel: "Color",
-  variantes: [
-    { id: "azul", nombre: "Azul", swatch: "#2B3A5B",
-      fotos: ["/img/piezas/termos/azul-1.webp", "/img/piezas/termos/azul-2.webp"] },
-  ],
-
-  // Opção B: não tem variantes, só várias fotos
-  fotos: ["/img/piezas/termos/1.webp", "/img/piezas/termos/2.webp"],
+  slug: "ceramica",          // vira a URL /categoria/ceramica — não mudar depois de publicado
+  nombre: "Cerámica",        // o do menu e o do card
+  titulo: "Cerámica y guampas paraguayas",  // o <title>, o que o Google lê
+  descripcion: "Uma frase. Vira a meta description e o texto da página.",
+  blurb: "Uma linha curta pro card.",
+  fotos: ["/img/recorte/ceramica/1.webp"],  // a primeira é a capa
+  activa: true,
 }
 ```
 
-O `swatch` é o pontinho de cor ao lado do nome, e é **opcional de propósito**:
-quando duas variantes têm a mesma cor de tecido (as ecobags verdes, por exemplo)
-dois pontinhos iguais só confundem, e aí o seletor mostra só o nome.
+**Categoria sem foto fica com `activa: false`.** Ela não gera rota, não entra no
+menu nem no sitemap — some inteira, em vez de virar página vazia. Quatro estão
+assim hoje, com o texto já escrito: `banderas`, `ceramica`, `regalos` e
+`aromaterapia`. Quando as fotos chegarem, basta preencher `fotos` e virar `true`.
 
-A grade se ajusta sozinha. Com 7 peças + o card de fechamento dá 8 — duas fileiras
-certinhas de 4 no desktop. Mudando a quantidade, vale conferir como fica a última fileira.
+Ainda sem lugar definido: materas (6 fotos), ecobags (7) e porta-llaves de parede
+(6). Estão recortadas e prontas em `public/img/recorte/`, mas nenhuma das três
+aparece no menu que a loja desenhou — falta a loja dizer se viram categoria
+própria ou entram dentro de outra.
 
-`featured: true` faz a peça ocupar o dobro de largura, deitada. Só usar com foto de
-1600px ou mais, senão fica mole.
+### As fotos são recortadas
+
+A cliente reclamou que o fundo das fotos era a mesa da loja. As de
+`public/img/recorte/` são as mesmas de `public/img/`, com o fundo removido e a
+peça centralizada sobre transparência. Os originais ficam no repositório.
+
+O recorte roda local, com o Vision da Apple — o mesmo motor do "arrastar o objeto
+da foto" do iPhone. Não precisa de serviço pago e a foto não sai da máquina. O
+miolo é `VNGenerateForegroundInstanceMaskRequest` + `CIFilter.blendWithMask`,
+depois corte da margem transparente, enquadramento quadrado e
+`cwebp -q 82 -alpha_q 95`. Rodou nas 40 fotos sem nenhuma falha.
+
+Por serem transparentes, essas fotos vão com `object-contain`, **nunca**
+`object-cover`: recortar uma peça já recortada corta a alça ou a aba.
 
 ### Otimizar as fotos antes de subir
 
@@ -136,15 +129,26 @@ apontando pro repositório, ou em qualquer host que rode Node.
 ## Estrutura
 
 ```
-app/              layout (SEO, fontes, dados estruturados), página, robots, sitemap
-components/       Header, Hero, Marquee, Vitrina, Visitanos, Cierre, Footer, FAB
-  Destacados      carrossel infinito das peças em destaque
-  VerticalReveal  título que sobe palavra por palavra atrás de uma máscara
-  Reveal          aparição suave ao entrar na tela
-content/site.ts   telefone, endereço, horários, links     ← o que mais muda
-content/pieces.ts as peças da vitrine                     ← o que mais muda
-lib/whatsapp.ts   monta os links wa.me com a mensagem pronta
-public/img/       as fotos
+app/
+  layout.tsx            SEO, fontes, dados estruturados
+  page.tsx              a portada
+  categoria/[slug]/     uma página estática por categoria
+  robots.ts, sitemap.ts
+components/
+  Header                navbar-ilha + menu de categorias no mobile
+  Hero                  as duas fotos da loja, o título e a faixa de letreiro
+  FotosTienda           fachada e interior, com marcador no que faltar
+  CategoriaGrid         as categorias da portada
+  Galeria               as fotos de uma categoria (setas, teclado, miniaturas)
+  CanalesCatalogo       "o catálogo do dia está nas redes" — WhatsApp/IG/FB
+  Visitanos, Cierre, Footer, WhatsAppFab
+  VerticalReveal        título que sobe palavra por palavra atrás de uma máscara
+  Reveal                aparição suave ao entrar na tela
+content/site.ts         telefone, endereço, horários, links   ← o que mais muda
+content/categorias.ts   as categorias e suas fotos            ← o que mais muda
+lib/whatsapp.ts         monta os links wa.me com a mensagem pronta
+public/img/             as fotos originais
+public/img/recorte/     as mesmas, com o fundo removido       ← é o que o site usa
 ```
 
 ## Detalhes que não são óbvios

@@ -90,7 +90,8 @@ const jsonLd = {
     addressRegion: site.address.region,
     addressCountry: "PY",
   },
-  sameAs: [site.instagram],
+  // El de Facebook entra solo cuando haya link cargado en content/site.ts.
+  sameAs: [site.instagram, site.facebook].filter(Boolean),
   hasMap: site.mapsUrl,
   currenciesAccepted: "PYG",
   openingHoursSpecification: [

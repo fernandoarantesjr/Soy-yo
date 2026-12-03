@@ -1,7 +1,8 @@
+import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
 import { Reveal } from "./Reveal";
 import { WhatsAppButton } from "./WhatsAppButton";
-import { Laurel } from "./icons";
+import { FacebookIcon, InstagramIcon, Laurel } from "./icons";
 
 /**
  * Último empurrão antes do rodapé, com um arco de luz dourada no pé da seção.
@@ -30,6 +31,30 @@ export function Cierre() {
         <WhatsAppButton message={generalMessage} className="mt-9">
           Escribinos por WhatsApp
         </WhatsAppButton>
+
+        <p className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-fg/60">
+          <span>O mirá el catálogo del día en</span>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-fg/80 transition-colors hover:text-gold-bright"
+          >
+            <InstagramIcon className="size-4 text-gold" />
+            Instagram
+          </a>
+          {site.facebook ? (
+            <a
+              href={site.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-fg/80 transition-colors hover:text-gold-bright"
+            >
+              <FacebookIcon className="size-4 text-gold" />
+              Facebook
+            </a>
+          ) : null}
+        </p>
       </Reveal>
     </section>
   );

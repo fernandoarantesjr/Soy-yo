@@ -29,6 +29,24 @@ export const site = {
   instagram: "https://www.instagram.com/soyyopy/",
   instagramHandle: "@soyyopy",
 
+  /**
+   * ⚠️ PENDIENTE: pegar acá el link de la página de Facebook de la tienda.
+   * Mientras quede vacío, el botón de Facebook no aparece en ninguna parte
+   * del sitio — es a propósito: mejor un canal de menos que un link roto.
+   */
+  facebook: "",
+
+  /**
+   * Las dos fotos de la tienda que abren la página: la fachada y el interior.
+   * ⚠️ PENDIENTE: falta la de la fachada. Mientras siga en `null`, en su lugar
+   * aparece un marcador visible — es a propósito, para que se note que falta
+   * y no quede un hueco silencioso en lo primero que se ve.
+   */
+  fotosTienda: {
+    fachada: null as string | null,
+    interior: "/img/tienda.webp" as string | null,
+  },
+
   address: {
     street: "Av. Tomás R. Pereira casi Mcal. Estigarribia",
     city: "Encarnación",
@@ -55,18 +73,5 @@ export const site = {
   ],
 
   /** Resumen corto de horario, para el header y el hero. */
-  /**
-   * Mostra o preço no card, no carrossel e no detalhe.
-   *
-   * Os valores vieram dos nomes das pastas do Drive da loja e foram
-   * confirmados como preço de VENDA pelo Fernando em 02/12/2026 — a dúvida
-   * era legítima, porque 275.600 e 112.500 não parecem número de etiqueta.
-   * Peça sem `precio` mostra "Consultar" no lugar.
-   *
-   * O `as boolean` é de propósito: sem ele o `as const` do objeto congelaria
-   * o tipo e o TypeScript trataria um dos dois caminhos como código morto.
-   */
-  mostrarPrecios: true as boolean,
-
   hoursShort: "Lun a sáb · 09–13 / 15–19",
 } as const;

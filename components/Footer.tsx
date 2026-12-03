@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { site } from "@/content/site";
 import { generalMessage, waLink } from "@/lib/whatsapp";
-import { InstagramIcon, Laurel, WhatsAppIcon } from "./icons";
+import { FacebookIcon, InstagramIcon, Laurel, WhatsAppIcon } from "./icons";
 
 export function Footer() {
   return (
@@ -37,6 +37,18 @@ export function Footer() {
             >
               <InstagramIcon className="size-[18px]" />
             </a>
+            {/* Aparece recién cuando haya link cargado en content/site.ts */}
+            {site.facebook ? (
+              <a
+                href={site.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Seguinos en Facebook, ${site.name}`}
+                className="flex size-11 items-center justify-center rounded-full border border-line text-fg/70 transition-all duration-300 hover:border-gold/50 hover:text-gold"
+              >
+                <FacebookIcon className="size-[18px]" />
+              </a>
+            ) : null}
           </div>
         </div>
 

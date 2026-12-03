@@ -6,15 +6,11 @@ export function waLink(message: string) {
 }
 
 /**
- * Mensaje de pedido de una pieza.
- * Cuando la persona eligió un color o modelo, va adentro del mensaje — es lo
- * que evita el ida y vuelta de "¿cuál de ellas?" por WhatsApp.
+ * Mensaje de los botones de contacto.
+ *
+ * Antes había un segundo mensaje con el nombre de la pieza adentro. Salió
+ * junto con la venta por pieza: el sitio ya no vende, muestra. Quien escribe
+ * llega con una consulta abierta y la tienda responde con lo que hay hoy.
  */
-export function pieceMessage(pieceName: string, variante?: string) {
-  const pieza = variante ? `${pieceName} (${variante})` : pieceName;
-  return `¡Hola ${site.name}! 👋 Vi la web y me interesa: ${pieza}. ¿Me pasás precio y disponibilidad?`;
-}
-
-/** Mensaje genérico, para los botones que no son de una pieza. */
 export const generalMessage = `¡Hola ${site.name}! 👋 Vi la web y quería hacer una consulta.`;
 

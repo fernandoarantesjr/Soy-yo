@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
+import { FotosTienda } from "./FotosTienda";
 import { HeroVideo } from "./HeroVideo";
 import { VerticalReveal } from "./VerticalReveal";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -56,19 +57,26 @@ export function Hero() {
       </div>
 
       <div className="relative flex flex-1 items-center">
-        <div className="mx-auto w-full max-w-7xl px-5 pt-32 pb-14 sm:px-8 sm:pt-36 sm:pb-16">
-          <motion.div {...rise(0.05)} className="flex items-center gap-4">
+        <div className="mx-auto w-full max-w-7xl px-5 pt-28 pb-14 sm:px-8 sm:pt-32 sm:pb-16">
+          {/* La fachada y el interior, que es como la tienda pidió abrir la página */}
+          <motion.div {...rise(0.05)}>
+            <FotosTienda />
+          </motion.div>
+
+          <motion.div {...rise(0.18)} className="mt-10 flex items-center gap-4 sm:mt-12">
             <span className="h-px w-10 bg-gold/50 sm:w-16" />
-            <span className="eyebrow text-gold">Tienda en {site.address.city}</span>
+            <span className="eyebrow text-gold">
+              Tienda de souvenirs · {site.address.city}
+            </span>
           </motion.div>
 
           <VerticalReveal
-            delay={0.18}
+            delay={0.26}
             className="mt-7 font-display text-[clamp(2.35rem,8vw,6.75rem)] leading-[0.85] font-light tracking-[-0.05em] text-fg sm:mt-8"
             segments={[
-              { text: "La esencia" },
-              { text: "de Paraguay" },
-              { text: "en cada detalle", className: "font-extrabold text-gold" },
+              { text: "Recuerdos" },
+              { text: "que nos" },
+              { text: "representan", className: "font-extrabold text-gold" },
             ]}
           />
 
@@ -77,13 +85,13 @@ export function Hero() {
               {...rise(0.3)}
               className="max-w-sm text-base leading-relaxed font-light text-fg/70 sm:text-[1.0625rem]"
             >
-              Remeras, suvenires y recuerdos hechos acá. Un pedacito de nuestra tierra
-              para llevar siempre con vos.
+              Llevarte lo mejor de nuestro país. Productos hechos en Paraguay,
+              inspirados en la fauna, la flora y el paisaje.
             </motion.p>
 
             <motion.div {...rise(0.4)} className="flex flex-wrap items-center gap-3">
               <a
-                href="#vitrina"
+                href="#categorias"
                 className="group/btn relative inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full
                            bg-gold-fill px-5 py-3.5 text-sm leading-none font-medium text-on-gold
                            transition-all duration-300 hover:bg-gold-fill-hover
@@ -94,7 +102,7 @@ export function Hero() {
                            hover:after:translate-x-[420%] motion-reduce:after:hidden
                            sm:px-7 sm:py-4 sm:text-[0.9375rem]"
               >
-                <span className="relative">Ver las piezas</span>
+                <span className="relative">Ver qué tenemos</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="relative size-4" aria-hidden="true">
                   <path d="M12 5v14M6 13l6 6 6-6" />
                 </svg>
