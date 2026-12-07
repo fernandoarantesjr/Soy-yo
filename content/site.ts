@@ -5,6 +5,32 @@
  * número. Todo lo que es texto está en `content/i18n/`, uno por idioma.
  */
 
+/**
+ * El dominio, con dos fuentes y una red abajo.
+ *
+ * 1. `NEXT_PUBLIC_SITE_URL`, si alguien la setea. Manda sobre todo lo demás.
+ * 2. El dominio de producción que Vercel pone sola, **solo en producción**.
+ *    Así el sitio se configura sin que nadie tenga que acordarse de nada, y
+ *    los deploys de preview siguen cerrados a los buscadores.
+ * 3. `localhost`, para desarrollo. Con esto `app/robots.ts` bloquea todo.
+ *
+ * Detalle que no se ve: `VERCEL_PROJECT_PRODUCTION_URL` no lleva el prefijo
+ * `NEXT_PUBLIC_`, así que en el bundle del navegador queda `undefined` y `url`
+ * cae en localhost. No molesta porque `site.url` se lee solo del lado del
+ * servidor — metadata, sitemap, robots y hreflang. Si algún día hace falta en
+ * el navegador, hay que pasar a `NEXT_PUBLIC_SITE_URL` de verdad.
+ */
+const dominioExplicito = process.env.NEXT_PUBLIC_SITE_URL;
+const dominioDeVercel =
+  process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : undefined;
+
+const dominio = (dominioExplicito ?? dominioDeVercel ?? "http://localhost:3177").replace(
+  /\/+$/,
+  "",
+);
+
 export const site = {
   name: "Soy Yo",
 
@@ -30,10 +56,10 @@ export const site = {
    *
    * Es una variable de build: cambiarla en Vercel pide un redeploy.
    */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3177").replace(/\/+$/, ""),
+  url: dominio,
 
   /** Si hay dominio configurado. `app/robots.ts` decide con esto. */
-  publicado: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
+  publicado: Boolean(dominioExplicito || dominioDeVercel),
 
   instagram: "https://www.instagram.com/soyyopy/",
   instagramHandle: "@soyyopy",
