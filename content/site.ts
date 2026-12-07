@@ -17,12 +17,23 @@ export const site = {
   whatsapp: "595000000000",
 
   /**
-   * Dominio final del sitio, sin barra al final.
-   * ⚠️ PENDIENTE: poner el dominio real. Sirve para los links de vista previa
-   * (el cuadrito que aparece al compartir la web por WhatsApp) y para Google.
-   * En Vercel se puede setear la variable NEXT_PUBLIC_SITE_URL y listo.
+   * El dominio del sitio, sin barra al final.
+   *
+   * Se setea en Vercel como `NEXT_PUBLIC_SITE_URL`. **Hace falta**: de acá
+   * salen el canonical, los `hreflang` de las cuatro versiones de cada página,
+   * el sitemap y la imagen de vista previa. Con el dominio equivocado, el sitio
+   * entero se publica apuntando a otro lado.
+   *
+   * Sin la variable queda `localhost`, que es lo correcto para desarrollo — y
+   * `app/robots.ts` bloquea la indexación mientras eso pase, así nunca se
+   * publica un sitio que dice ser otro dominio.
+   *
+   * Es una variable de build: cambiarla en Vercel pide un redeploy.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://soyyo.com.py",
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3177").replace(/\/+$/, ""),
+
+  /** Si hay dominio configurado. `app/robots.ts` decide con esto. */
+  publicado: Boolean(process.env.NEXT_PUBLIC_SITE_URL),
 
   instagram: "https://www.instagram.com/soyyopy/",
   instagramHandle: "@soyyopy",

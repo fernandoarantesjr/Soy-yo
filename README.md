@@ -24,7 +24,7 @@ Tudo está em [`content/site.ts`](content/site.ts), marcado com `⚠️ PENDIENT
 |---|---|---|
 | **Número do WhatsApp** | `site.whatsapp` | Formato internacional, só dígitos. `0983 123 456` → `"595983123456"`. Sem isso **nenhum botão funciona**. |
 | **Link do Google Maps** | `site.mapsUrl` / `site.mapsEmbedUrl` | Se a loja tiver ficha no Google Business, pegar o link em Compartilhar → Copiar vínculo (e "Insertar un mapa" pro embed). Com o endereço sozinho o mapa centraliza o bairro, mas não crava o pin. |
-| **Domínio** | `site.url` ou a variável `NEXT_PUBLIC_SITE_URL` | Usado no card de preview do WhatsApp e no sitemap. |
+| **Domínio** | variável `NEXT_PUBLIC_SITE_URL` na Vercel | De onde saem o canonical, os `hreflang` das quatro versões de cada página, o sitemap e o card de preview do WhatsApp. **Enquanto não estiver setada, `app/robots.ts` bloqueia os buscadores** — é de propósito, pra não indexar o site num domínio errado. É variável de build: mudou, precisa redeploy. |
 | **Logo em alta** | `public/img/logo.jpg` | O atual veio do Instagram e só tem 150×150. Trocar por PNG/SVG com fundo transparente. |
 | **Link do Facebook** | `site.facebook` | Enquanto estiver vazio, o botão do Facebook **não aparece em lugar nenhum** — de propósito: melhor um canal a menos que um link quebrado. |
 
