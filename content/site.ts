@@ -35,12 +35,12 @@ export const site = {
   name: "Soy Yo",
 
   /**
-   * ⚠️ PENDIENTE: reemplazar por el número real de WhatsApp.
-   * Formato internacional, solo dígitos, sin "+" ni espacios.
-   * Paraguay = 595 + número sin el 0 inicial.
-   * Ejemplo: 0983 123 456  →  "595983123456"
+   * El WhatsApp de la tienda, en formato internacional: solo dígitos, sin "+"
+   * ni espacios. Paraguay = 595 + el número sin el 0 inicial.
+   *
+   * 0975 135 357  →  595975135357
    */
-  whatsapp: "595000000000",
+  whatsapp: "595975135357",
 
   /**
    * El dominio del sitio, sin barra al final.
