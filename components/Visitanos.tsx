@@ -28,7 +28,8 @@ export function Visitanos({ lang }: { lang: Idioma }) {
                 {site.address.street}
               </p>
               <p className="mt-2 text-sm text-fg/55">
-                {site.address.city}, {site.address.region} — {site.address.country}
+                {site.address.city} {site.address.postalCode}, {site.address.region} —{" "}
+                {site.address.country}
               </p>
               <a
                 href={site.mapsUrl}

@@ -118,6 +118,7 @@ function datosEstructurados(descripcion: string) {
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
+      postalCode: site.address.postalCode,
       addressLocality: site.address.city,
       addressRegion: site.address.region,
       addressCountry: "PY",

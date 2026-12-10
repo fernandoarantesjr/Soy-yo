@@ -31,6 +31,18 @@ const dominio = (dominioExplicito ?? dominioDeVercel ?? "http://localhost:3177")
   "",
 );
 
+/**
+ * La dirección tal cual la tiene Google, con la "x" y todo.
+ *
+ * En Paraguay es común que un local no tenga número, y Google lo guarda como
+ * `x`. Esa "x" no se muestra en pantalla — a un cliente le parecería un
+ * error —, pero sí va en la consulta del mapa: es la cadena que Google
+ * reconoce, y con ella el pin cae en el punto correcto en vez de en el centro
+ * del barrio.
+ */
+const direccionGoogle = "x, Tomás R. Pereira, Encarnación 070117, Paraguay";
+const consultaMapa = encodeURIComponent(direccionGoogle);
+
 export const site = {
   name: "Soy Yo",
 
@@ -92,11 +104,15 @@ export const site = {
   },
 
   address: {
-    street: "Av. Tomás R. Pereira casi Mcal. Estigarribia",
+    street: "Tomás R. Pereira",
+    postalCode: "070117",
     city: "Encarnación",
     region: "Itapúa",
     country: "Paraguay",
   },
+
+  /** La dirección como la tiene Google. Ver el comentario de arriba. */
+  mapsQuery: direccionGoogle,
 
   /**
    * Links de Google Maps.
@@ -105,9 +121,7 @@ export const site = {
    * Con la ficha propia el mapa muestra el pin exacto; con la dirección sola,
    * Google centra el barrio pero no marca el local.
    */
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Av.+Tom%C3%A1s+R.+Pereira+casi+Mcal.+Estigarribia%2C+Encarnaci%C3%B3n%2C+Paraguay",
-  mapsEmbedUrl:
-    "https://www.google.com/maps?q=Av.+Tom%C3%A1s+R.+Pereira+casi+Mcal.+Estigarribia,+Encarnaci%C3%B3n,+Paraguay&hl=es&z=16&output=embed",
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${consultaMapa}`,
+  mapsEmbedUrl: `https://www.google.com/maps?q=${consultaMapa}&hl=es&z=17&output=embed`,
 
 } as const;
