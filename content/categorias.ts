@@ -61,7 +61,11 @@ export const categorias: Categoria[] = [
   {
     slug: "camisetas",
     icono: "camisetas",
-    fotos: ["/img/recorte/remeras.webp", "/img/recorte/infantil.webp"],
+    // Las originales, no los recortes: estas dos son fotos tomadas adentro
+    // del local — un perchero y dos maniquíes — y la prenda se entiende mejor
+    // colgada y con la tienda atrás que flotando sobre un fondo vacío. Acá no
+    // está el problema de la mesa de madera que la tienda señaló.
+    fotos: ["/img/remeras.webp", "/img/infantil.webp"],
     activa: true,
   },
   {
