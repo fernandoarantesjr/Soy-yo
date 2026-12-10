@@ -53,9 +53,13 @@ export type Categoria = {
 };
 
 /**
- * Las fotos salen de `public/img/recorte/`: son las mismas de `public/img/`,
- * con el fondo recortado y la pieza centrada sobre transparencia. Los
- * originales quedan en el repo por si alguna vez hace falta volver atrás.
+ * Las fotos van **con su fondo**, tal como salieron de la cámara.
+ *
+ * Hubo una versión con el fondo recortado, para resolver que la mesa de
+ * madera del local aparecía detrás de las piezas. Se deshizo: recortadas, las
+ * prendas y las gorras quedaban como un PNG flotando sobre el vacío, y una
+ * prenda se entiende mejor colgada, con el local atrás. Los recortes están en
+ * el historial de git si alguna vez se quiere volver.
  */
 export const categorias: Categoria[] = [
   {
@@ -71,45 +75,48 @@ export const categorias: Categoria[] = [
   {
     slug: "gorras",
     icono: "gorras",
+    // Las originales, no los recortes: recortadas quedaban como un PNG
+    // flotando. Las cuatro primeras de cada color son con alguien usándola;
+    // el resto, sobre la mesa del local.
     fotos: [
-      "/img/recorte/kepis/rojo-1.webp",
-      "/img/recorte/kepis/rojo-2.webp",
-      "/img/recorte/kepis/rojo-3.webp",
-      "/img/recorte/kepis/rojo-4.webp",
-      "/img/recorte/kepis/azul-1.webp",
-      "/img/recorte/kepis/azul-2.webp",
-      "/img/recorte/kepis/azul-3.webp",
-      "/img/recorte/kepis/azul-4.webp",
-      "/img/recorte/kepis/marino-1.webp",
-      "/img/recorte/kepis/marino-2.webp",
-      "/img/recorte/kepis/marino-3.webp",
-      "/img/recorte/kepis/marino-4.webp",
-      "/img/recorte/kepis/blanco-1.webp",
-      "/img/recorte/kepis/blanco-2.webp",
-      "/img/recorte/kepis/blanco-3.webp",
-      "/img/recorte/kepis/blanco-4.webp",
+      "/img/piezas/kepis/rojo-1.webp",
+      "/img/piezas/kepis/rojo-2.webp",
+      "/img/piezas/kepis/rojo-3.webp",
+      "/img/piezas/kepis/rojo-4.webp",
+      "/img/piezas/kepis/azul-1.webp",
+      "/img/piezas/kepis/azul-2.webp",
+      "/img/piezas/kepis/azul-3.webp",
+      "/img/piezas/kepis/azul-4.webp",
+      "/img/piezas/kepis/marino-1.webp",
+      "/img/piezas/kepis/marino-2.webp",
+      "/img/piezas/kepis/marino-3.webp",
+      "/img/piezas/kepis/marino-4.webp",
+      "/img/piezas/kepis/blanco-1.webp",
+      "/img/piezas/kepis/blanco-2.webp",
+      "/img/piezas/kepis/blanco-3.webp",
+      "/img/piezas/kepis/blanco-4.webp",
     ],
     activa: true,
   },
   {
     slug: "llaveros",
     icono: "llaveros",
-    fotos: ["/img/recorte/llaveros.webp"],
+    fotos: ["/img/llaveros.webp"],
     activa: true,
   },
   {
     slug: "pines",
     icono: "pines",
-    // De la carpeta "pins medios" del Drive de la tienda. Cada foto muestra el
-    // pin de frente y de atrás, que es como se ven en el mostrador.
+    // De la carpeta "pins medios" del Drive de la tienda, sin recortar: cada
+    // foto muestra el pin de frente y de atrás, sobre el mostrador.
     fotos: [
-      "/img/recorte/pines/1.webp",
-      "/img/recorte/pines/2.webp",
-      "/img/recorte/pines/3.webp",
-      "/img/recorte/pines/4.webp",
-      "/img/recorte/pines/5.webp",
-      "/img/recorte/pines/6.webp",
-      "/img/recorte/pines/7.webp",
+      "/img/piezas/pines/1.webp",
+      "/img/piezas/pines/2.webp",
+      "/img/piezas/pines/3.webp",
+      "/img/piezas/pines/4.webp",
+      "/img/piezas/pines/5.webp",
+      "/img/piezas/pines/6.webp",
+      "/img/piezas/pines/7.webp",
     ],
     activa: true,
   },
@@ -121,7 +128,7 @@ export const categorias: Categoria[] = [
 
 /**
  * Fotos listas y recortadas que todavía no tienen dónde ir, en
- * `public/img/recorte/`: materas (6), ecobags (7), porta llaves de pared (6),
+ * `public/img/piezas/`: materas (6), ecobags (7), porta llaves de pared (6),
  * artesanía en madera (1) y chapas decorativas (1).
  *
  * Ninguna de esas cinco aparece en el cartel, y el cartel es lo que manda. Hay
