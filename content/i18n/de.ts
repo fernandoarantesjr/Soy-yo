@@ -57,9 +57,7 @@ export const de: Diccionario = {
     altInterior: "{tienda} — der Laden von innen",
     recorridoInterior: "Ein Blick in {tienda}",
     dondeEstamos: "Standort",
-    horario: "Öffnungszeiten",
     seguinos: "Folge uns",
-    horarioCorto: "Mo–Sa · 09–13 / 15–19",
   },
 
   categorias: {
@@ -82,15 +80,11 @@ export const de: Diccionario = {
     titulo: "Wir sind im Zentrum von {ciudad}",
     direccion: "Adresse",
     comoLlegar: "Anfahrt",
-    horarioAtencion: "Öffnungszeiten",
+    horarios: "Öffnungszeiten",
+    horariosTexto:
+      "Sie ändern sich je nach Saison und nach Veranstaltungen in der Stadt. Wir geben sie auf Instagram und Facebook bekannt.",
     consultar: "Per WhatsApp fragen",
     mapaTitulo: "Standort von {tienda} in {ciudad}",
-    dias: {
-      semana: "Montag bis Freitag",
-      sabado: "Samstag",
-      domingo: "Sonntag",
-      cerrado: "Geschlossen",
-    },
   },
 
   canales: {

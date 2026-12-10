@@ -84,9 +84,7 @@ export type Diccionario = {
     altInterior: string;
     recorridoInterior: string;
     dondeEstamos: string;
-    horario: string;
     seguinos: string;
-    horarioCorto: string;
   };
 
   categorias: {
@@ -109,15 +107,13 @@ export type Diccionario = {
     titulo: string;
     direccion: string;
     comoLlegar: string;
-    horarioAtencion: string;
+    /** El título del bloque de horarios. */
+    horarios: string;
+    /** Por qué no hay horario fijo acá. Lo dijo la tienda: cambia con la
+     *  temporada y con los eventos de la ciudad, y lo avisan en sus redes. */
+    horariosTexto: string;
     consultar: string;
     mapaTitulo: string;
-    dias: {
-      semana: string;
-      sabado: string;
-      domingo: string;
-      cerrado: string;
-    };
   };
 
   canales: {

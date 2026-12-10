@@ -57,9 +57,7 @@ export const pt: Diccionario = {
     altInterior: "{tienda} — o interior da loja",
     recorridoInterior: "Passeio pelo interior da {tienda}",
     dondeEstamos: "Onde estamos",
-    horario: "Horário",
     seguinos: "Siga a gente",
-    horarioCorto: "Seg a sáb · 09–13 / 15–19",
   },
 
   categorias: {
@@ -82,15 +80,11 @@ export const pt: Diccionario = {
     titulo: "Estamos no centro de {ciudad}",
     direccion: "Endereço",
     comoLlegar: "Como chegar",
-    horarioAtencion: "Horário de atendimento",
+    horarios: "Horários",
+    horariosTexto:
+      "Mudam conforme a estação e os eventos da cidade. A gente avisa no Instagram e no Facebook.",
     consultar: "Perguntar no WhatsApp",
     mapaTitulo: "Localização da {tienda} em {ciudad}",
-    dias: {
-      semana: "Segunda a sexta",
-      sabado: "Sábado",
-      domingo: "Domingo",
-      cerrado: "Fechado",
-    },
   },
 
   canales: {

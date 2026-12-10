@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
 import { FotosTienda } from "./FotosTienda";
 import { WhatsAppButton } from "./WhatsAppButton";
-import { ClockIcon, InstagramIcon, PinIcon } from "./icons";
+import { FacebookIcon, InstagramIcon, PinIcon } from "./icons";
 
 /**
  * El encabezado, en el orden del boceto: primero las dos fotos del local,
@@ -99,7 +99,13 @@ export function Hero({ lang }: { lang: Idioma }) {
 
       {/* Letrero: pegado al pie de la sección, de punta a punta, como la chapa de un local */}
       <motion.div {...rise(0.55)} className="relative border-t border-line bg-bg/80">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {/*
+          Dos columnas y no tres: el horario salió del cartel. La tienda cambia
+          de horario con la temporada y con los eventos de la ciudad, y lo avisa
+          en sus redes — un horario fijo acá quedaría viejo sin que nadie se dé
+          cuenta, que es peor que no ponerlo.
+        */}
+        <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
           <a
             href={site.mapsUrl}
             target="_blank"
@@ -115,30 +121,41 @@ export function Hero({ lang }: { lang: Idioma }) {
             </span>
           </a>
 
-          <div className="flex items-start gap-3 px-5 py-4 sm:px-8 sm:py-5">
-            <ClockIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
-            <span className="min-w-0">
-              <span className="eyebrow block text-fg/60">{dic.hero.horario}</span>
-              <span className="mt-1.5 block text-sm leading-snug text-fg">
-                {dic.hero.horarioCorto}
-              </span>
-            </span>
-          </div>
-
-          <a
-            href={site.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-start gap-3 px-5 py-4 transition-colors hover:bg-overlay sm:px-8 sm:py-5"
-          >
-            <InstagramIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
-            <span className="min-w-0">
-              <span className="eyebrow block text-fg/60">{dic.hero.seguinos}</span>
-              <span className="mt-1.5 block text-sm leading-snug text-fg group-hover:text-gold-bright">
+          {/*
+            Instagram y Facebook como botones, no como un dato más.
+            La tienda lo pidió así: en Paraguay se usa mucho Facebook, y sus
+            redes son donde está el catálogo del día y el horario. Tienen que
+            verse como algo para tocar, en la primera pantalla.
+          */}
+          <div className="flex flex-col justify-center gap-3 px-5 py-4 sm:px-8 sm:py-5">
+            <span className="eyebrow block text-fg/60">{dic.hero.seguinos}</span>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-gold/35 px-3.5 py-2
+                           text-sm leading-none text-fg transition-colors hover:border-gold hover:bg-gold/10
+                           hover:text-gold-bright"
+              >
+                <InstagramIcon className="size-[18px] shrink-0 text-gold" />
                 {site.instagramHandle}
-              </span>
-            </span>
-          </a>
+              </a>
+              {site.facebook ? (
+                <a
+                  href={site.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/35 px-3.5 py-2
+                             text-sm leading-none text-fg transition-colors hover:border-gold hover:bg-gold/10
+                             hover:text-gold-bright"
+                >
+                  <FacebookIcon className="size-[18px] shrink-0 text-gold" />
+                  Facebook
+                </a>
+              ) : null}
+            </div>
+          </div>
         </div>
       </motion.div>
     </section>

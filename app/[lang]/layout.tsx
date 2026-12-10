@@ -126,20 +126,14 @@ function datosEstructurados(descripcion: string) {
     sameAs: [site.instagram, site.facebook].filter(Boolean),
     hasMap: site.mapsUrl,
     currenciesAccepted: "PYG",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "09:00",
-        closes: "13:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "15:00",
-        closes: "19:00",
-      },
-    ],
+    /*
+      Sin `openingHoursSpecification` a propósito.
+      La tienda cambia de horario con la temporada y con los eventos de la
+      ciudad. Un horario fijo acá sale publicado en la búsqueda de Google, y
+      un horario equivocado ahí es peor que ninguno: manda gente a una puerta
+      cerrada. Cuando exista la ficha de Google Business, el horario va ahí,
+      que es donde la tienda puede cambiarlo el mismo día.
+    */
   };
 }
 

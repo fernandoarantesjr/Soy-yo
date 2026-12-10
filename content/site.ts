@@ -65,11 +65,16 @@ export const site = {
   instagramHandle: "@soyyopy",
 
   /**
-   * ⚠️ PENDIENTE: pegar acá el link de la página de Facebook de la tienda.
-   * Mientras quede vacío, el botón de Facebook no aparece en ninguna parte
-   * del sitio — es a propósito: mejor un canal de menos que un link roto.
+   * La página de Facebook. En Paraguay se usa mucho, y la tienda pidió que
+   * esté bien a la vista.
+   *
+   * Es la dirección canónica: el link que mandó la tienda
+   * (`profile.php?id=…` con parámetros de compartir) redirige acá, así que
+   * usar esta ahorra un salto y se lee mejor.
+   *
+   * Si alguna vez queda vacío, el botón desaparece solo de todo el sitio.
    */
-  facebook: "",
+  facebook: "https://www.facebook.com/people/Soy-Yo/61593549574432/",
 
   /**
    * Lo que abre la página: la fachada y el interior del local.
@@ -105,16 +110,4 @@ export const site = {
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Av.+Tom%C3%A1s+R.+Pereira+casi+Mcal.+Estigarribia,+Encarnaci%C3%B3n,+Paraguay&hl=es&z=16&output=embed",
 
-  /**
-   * Las horas, en número. El nombre del día sale del diccionario del idioma,
-   * por la clave `dia` — `09:00 – 13:00` se lee igual en los cuatro.
-   * `morning: null` significa cerrado.
-   */
-  hours: [
-    { dia: "semana", morning: "09:00 – 13:00", afternoon: "15:00 – 19:00" },
-    { dia: "sabado", morning: "09:00 – 13:00", afternoon: "15:00 – 19:00" },
-    { dia: "domingo", morning: null, afternoon: null },
-  ] as const,
 } as const;
-
-export type DiaHorario = (typeof site.hours)[number]["dia"];

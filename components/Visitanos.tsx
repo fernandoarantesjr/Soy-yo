@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 import { generalMessage } from "@/lib/whatsapp";
 import { Reveal } from "./Reveal";
 import { WhatsAppButton } from "./WhatsAppButton";
-import { ArrowIcon, Laurel, PinIcon } from "./icons";
+import { ArrowIcon, FacebookIcon, InstagramIcon, Laurel, PinIcon } from "./icons";
 
 export function Visitanos({ lang }: { lang: Idioma }) {
   const dic = getDiccionario(lang);
@@ -42,34 +42,42 @@ export function Visitanos({ lang }: { lang: Idioma }) {
               </a>
             </div>
 
+            {/*
+              Acá había una tabla de horarios. Salió porque la tienda cambia de
+              horario con la temporada y con los eventos de la ciudad, y lo avisa
+              en sus redes. Un horario fijo escrito acá iba a quedar viejo sin
+              que nadie lo notara — y un horario equivocado en la web es peor
+              que no tener ninguno: la gente llega y encuentra cerrado.
+            */}
             <div className="rounded-2xl border border-line bg-surface p-7 sm:p-8">
-              <span className="eyebrow block text-fg/60">
-                {dic.visitanos.horarioAtencion}
-              </span>
-              <dl className="mt-5 space-y-px">
-                {site.hours.map((h) => (
-                  <div
-                    key={h.dia}
-                    className="flex flex-col gap-1 border-t border-line py-3.5 first:border-t-0 first:pt-0
-                               sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+              <span className="eyebrow block text-fg/60">{dic.visitanos.horarios}</span>
+              <p className="mt-4 text-base leading-relaxed font-light text-fg/70">
+                {dic.visitanos.horariosTexto}
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-gold transition-colors hover:text-gold-bright"
+                >
+                  <InstagramIcon className="size-4" />
+                  Instagram
+                </a>
+                {site.facebook ? (
+                  <a
+                    href={site.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-gold transition-colors hover:text-gold-bright"
                   >
-                    <dt className="text-sm text-fg/70">{dic.visitanos.dias[h.dia]}</dt>
-                    <dd
-                      className={`text-sm tabular-nums whitespace-nowrap sm:text-right ${
-                        h.afternoon ? "text-fg" : "text-fg/60"
-                      }`}
-                    >
-                      {h.morning ?? dic.visitanos.dias.cerrado}
-                      {h.afternoon ? (
-                        <>
-                          <span className="px-1.5 text-fg/45">/</span>
-                          {h.afternoon}
-                        </>
-                      ) : null}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+                    <FacebookIcon className="size-4" />
+                    Facebook
+                  </a>
+                ) : null}
+              </div>
+
               <WhatsAppButton
                 message={generalMessage(lang)}
                 variant="quiet"
