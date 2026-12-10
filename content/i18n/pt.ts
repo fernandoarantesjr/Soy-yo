@@ -57,7 +57,6 @@ export const pt: Diccionario = {
     altInterior: "{tienda} — o interior da loja",
     recorridoInterior: "Passeio pelo interior da {tienda}",
     dondeEstamos: "Onde estamos",
-    seguinos: "Siga a gente",
   },
 
   categorias: {

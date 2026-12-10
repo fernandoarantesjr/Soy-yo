@@ -41,6 +41,26 @@ export function Hero({ lang }: { lang: Idioma }) {
       </div>
 
       <div className="relative mx-auto w-full max-w-5xl px-5 pt-20 pb-12 sm:px-8 sm:pt-24 sm:pb-16">
+        {/*
+          Instagram y Facebook arriba de todo, antes incluso de las fotos.
+          Lo pidió la tienda así: en Paraguay se usa mucho Facebook, y sus
+          redes son donde está el catálogo del día y el horario. Tienen que
+          ser lo primero que se ve y algo que se toca, no un dato al pie.
+        */}
+        <motion.div
+          {...rise(0.02)}
+          className="mb-5 flex flex-wrap items-center gap-2.5 sm:mb-6 sm:gap-3"
+        >
+          <Red href={site.instagram} etiqueta={site.instagramHandle}>
+            <InstagramIcon className="size-[19px] shrink-0 text-gold" />
+          </Red>
+          {site.facebook ? (
+            <Red href={site.facebook} etiqueta="Facebook">
+              <FacebookIcon className="size-[19px] shrink-0 text-gold" />
+            </Red>
+          ) : null}
+        </motion.div>
+
         <motion.div {...rise(0.05)}>
           <FotosTienda lang={lang} />
         </motion.div>
@@ -100,19 +120,20 @@ export function Hero({ lang }: { lang: Idioma }) {
       {/* Letrero: pegado al pie de la sección, de punta a punta, como la chapa de un local */}
       <motion.div {...rise(0.55)} className="relative border-t border-line bg-bg/80">
         {/*
-          Dos columnas y no tres: el horario salió del cartel. La tienda cambia
-          de horario con la temporada y con los eventos de la ciudad, y lo avisa
-          en sus redes — un horario fijo acá quedaría viejo sin que nadie se dé
-          cuenta, que es peor que no ponerlo.
+          Una sola cosa en el cartel: la dirección.
+          El horario salió porque cambia con la temporada y con los eventos de
+          la ciudad — un horario fijo acá quedaría viejo sin que nadie se dé
+          cuenta, que es peor que no ponerlo. Las redes subieron al principio
+          del hero, que es donde la tienda las quiere.
         */}
-        <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+        <div className="mx-auto max-w-5xl">
           <a
             href={site.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-3 px-5 py-4 transition-colors hover:bg-overlay sm:px-8 sm:py-5"
+            className="group flex items-center gap-3 px-5 py-4 transition-colors hover:bg-overlay sm:px-8 sm:py-5"
           >
-            <PinIcon className="mt-0.5 size-[17px] shrink-0 text-gold" />
+            <PinIcon className="size-[17px] shrink-0 text-gold" />
             <span className="min-w-0">
               <span className="eyebrow block text-fg/60">{dic.hero.dondeEstamos}</span>
               <span className="mt-1.5 block text-sm leading-snug text-fg group-hover:text-gold-bright">
@@ -121,43 +142,38 @@ export function Hero({ lang }: { lang: Idioma }) {
             </span>
           </a>
 
-          {/*
-            Instagram y Facebook como botones, no como un dato más.
-            La tienda lo pidió así: en Paraguay se usa mucho Facebook, y sus
-            redes son donde está el catálogo del día y el horario. Tienen que
-            verse como algo para tocar, en la primera pantalla.
-          */}
-          <div className="flex flex-col justify-center gap-3 px-5 py-4 sm:px-8 sm:py-5">
-            <span className="eyebrow block text-fg/60">{dic.hero.seguinos}</span>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href={site.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-gold/35 px-3.5 py-2
-                           text-sm leading-none text-fg transition-colors hover:border-gold hover:bg-gold/10
-                           hover:text-gold-bright"
-              >
-                <InstagramIcon className="size-[18px] shrink-0 text-gold" />
-                {site.instagramHandle}
-              </a>
-              {site.facebook ? (
-                <a
-                  href={site.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-gold/35 px-3.5 py-2
-                             text-sm leading-none text-fg transition-colors hover:border-gold hover:bg-gold/10
-                             hover:text-gold-bright"
-                >
-                  <FacebookIcon className="size-[18px] shrink-0 text-gold" />
-                  Facebook
-                </a>
-              ) : null}
-            </div>
-          </div>
         </div>
       </motion.div>
     </section>
+  );
+}
+
+/**
+ * Un botón de red social: icono oficial, nombre al lado, borde que se ve.
+ *
+ * Tiene que leerse como algo para tocar desde el primer vistazo — por eso
+ * borde, relleno y alto de botón, y no un icono suelto.
+ */
+function Red({
+  href,
+  etiqueta,
+  children,
+}: {
+  href: string;
+  etiqueta: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2.5 rounded-full border border-gold/40 bg-bg/60 px-4 py-2.5
+                 text-sm leading-none font-medium text-fg transition-colors
+                 hover:border-gold hover:bg-gold/10 hover:text-gold-bright sm:px-5 sm:py-3"
+    >
+      {children}
+      {etiqueta}
+    </a>
   );
 }

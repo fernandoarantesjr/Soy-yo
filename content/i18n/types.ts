@@ -84,7 +84,6 @@ export type Diccionario = {
     altInterior: string;
     recorridoInterior: string;
     dondeEstamos: string;
-    seguinos: string;
   };
 
   categorias: {

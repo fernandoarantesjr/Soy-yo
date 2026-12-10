@@ -57,7 +57,6 @@ export const de: Diccionario = {
     altInterior: "{tienda} — der Laden von innen",
     recorridoInterior: "Ein Blick in {tienda}",
     dondeEstamos: "Standort",
-    seguinos: "Folge uns",
   },
 
   categorias: {
