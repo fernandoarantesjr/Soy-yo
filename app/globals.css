@@ -211,8 +211,18 @@
 .map-frame {
   filter: none;
 }
+/*
+  El mapa de Google viene claro y no hay forma de pedirlo oscuro en el embed
+  simple, así que se invierte por CSS.
+
+  Sin `grayscale`: con él, el mapa perdía el color antes de invertirse y
+  quedaba una papilla gris donde no se distinguía nada. El `hue-rotate(180deg)`
+  después del `invert` devuelve los tonos a su lugar — el agua vuelve a ser
+  azul y los marcadores siguen siendo de colores, que es lo que hace que el
+  mapa se lea.
+*/
 :root:not([data-theme="light"]) .map-frame {
-  filter: grayscale(1) invert(0.92) hue-rotate(185deg) contrast(0.9) brightness(0.95);
+  filter: invert(0.92) hue-rotate(180deg);
 }
 
 @keyframes aparecer {
