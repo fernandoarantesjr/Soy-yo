@@ -93,7 +93,22 @@ export const categorias: Categoria[] = [
     fotos: ["/img/recorte/llaveros.webp"],
     activa: true,
   },
-  { slug: "pines", icono: "pines", fotos: [], activa: true },
+  {
+    slug: "pines",
+    icono: "pines",
+    // De la carpeta "pins medios" del Drive de la tienda. Cada foto muestra el
+    // pin de frente y de atrás, que es como se ven en el mostrador.
+    fotos: [
+      "/img/recorte/pines/1.webp",
+      "/img/recorte/pines/2.webp",
+      "/img/recorte/pines/3.webp",
+      "/img/recorte/pines/4.webp",
+      "/img/recorte/pines/5.webp",
+      "/img/recorte/pines/6.webp",
+      "/img/recorte/pines/7.webp",
+    ],
+    activa: true,
+  },
   { slug: "ceramica", icono: "ceramica", fotos: [], activa: true },
   { slug: "arte-nanduti", icono: "nanduti", fotos: [], activa: true },
   { slug: "banderas", icono: "banderas", fotos: [], activa: true },
